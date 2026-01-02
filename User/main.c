@@ -83,18 +83,14 @@ static void manageCarControl(UINT8* payload)
 {
     struct CarControl car_control;
     memcpy(&car_control, payload, sizeof(car_control));
-    printf("carControl HEX: ");
-    UINT8 buf[4];
-    memcpy(&buf, &car_control, sizeof(car_control));
-    for (uint16_t i = 0; i < 4; i++)
-    {
-        printf("%02X ", buf[i]);
-    }
+
+    printf("w1=%d,w2=%d,w3=%d,w4=%d \n", car_control.wheel1, car_control.wheel2, car_control.wheel3,
+           car_control.wheel4);
     printf("\r\n");
-    Wheel_Control(1, car_control.wheel1);
-    Wheel_Control(2, car_control.wheel2);
-    Wheel_Control(3, car_control.wheel3);
-    Wheel_Control(4, car_control.wheel4);
+    Wheel_Control(WHEEL1, car_control.wheel1);
+    Wheel_Control(WHEEL2, car_control.wheel2);
+    Wheel_Control(WHEEL3, car_control.wheel3);
+    Wheel_Control(WHEEL4, car_control.wheel4);
 }
 
 int main()
@@ -103,7 +99,7 @@ int main()
 
     USART2_Config(115200);
     USART1_Config(115200);
-    // Motor_Config();
+    Motor_Config();
     printf("power on \r\n");
     char* subTopic = "car_control_01";
     char base_prefix[50]; // Allocate enough memory for prefix

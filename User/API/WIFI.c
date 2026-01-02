@@ -9,7 +9,7 @@ void WIFI_BUFF_MEMSET(void)
 
 void WIFI_SEND(char *data)
 {
-	printf("sendLeng=%d\n",strlen(data));
+	// printf("sendLeng=%d\n",strlen(data));
 	USART1_SEND(data,strlen(data));
 }
 /**

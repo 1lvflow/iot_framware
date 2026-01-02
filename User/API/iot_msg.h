@@ -13,6 +13,10 @@ struct NetPacket {
     UINT8 *payload; // 指令数据
 };
 
+// 正式协议内容，1字节排序
+
+
+#pragma pack (1)
 // 定义消息结构体
 struct CarControl{
     UINT8 wheel1; // 第一个轮子状态
@@ -21,4 +25,10 @@ struct CarControl{
     UINT8 wheel4; //
 };
 
+
+
+
+
+
+#pragma pack()
 #endif //IOTMSG_H
