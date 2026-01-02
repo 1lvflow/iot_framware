@@ -36,6 +36,3 @@
 .\objects\wifi.o: ..\User\API\WIFI.h
 .\objects\wifi.o: ..\User\Delay.h
 .\objects\wifi.o: ..\User\API\LED.h
-.\objects\wifi.o: ..\User\API\oled.h
-.\objects\wifi.o: C:\Program Files\Keil5\ARM\ARMCC\Bin\..\include\stdlib.h
-.\objects\wifi.o: ..\User\API\motor.h

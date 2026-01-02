@@ -37,8 +37,6 @@
 .\objects\main.o: ..\User\API\USART.h
 .\objects\main.o: ..\User\API\WIFI.h
 .\objects\main.o: ..\User\API\USART.h
-.\objects\main.o: ..\User\API\oled.h
-.\objects\main.o: C:\Program Files\Keil5\ARM\ARMCC\Bin\..\include\stdlib.h
 .\objects\main.o: ..\User\API\motor.h
 .\objects\main.o: C:\Program Files\Keil5\ARM\ARMCC\Bin\..\include\stdbool.h
 .\objects\main.o: ..\User\API\iot_msg.h

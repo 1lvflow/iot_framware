@@ -98,13 +98,6 @@ build CMakeFiles/STM32Progect.dir/User/stm32f10x_it.c.obj: C_COMPILER__STM32Prog
   OBJECT_DIR = CMakeFiles\STM32Progect.dir
   OBJECT_FILE_DIR = CMakeFiles\STM32Progect.dir\User
 
-build CMakeFiles/STM32Progect.dir/User/systemc.c.obj: C_COMPILER__STM32Progect_unscanned_Debug C$:/developprograms/study/iot/STM32Progect-Car/User/systemc.c || cmake_object_order_depends_target_STM32Progect
-  DEP_FILE = CMakeFiles\STM32Progect.dir\User\systemc.c.obj.d
-  FLAGS = -g -std=gnu11 -fdiagnostics-color=always
-  INCLUDES = -IC:/developprograms/study/iot/STM32Progect-Car/System/inc -IC:/developprograms/study/iot/STM32Progect-Car/Libraries/inc -IC:/developprograms/study/iot/STM32Progect-Car/Libraries/src -IC:/developprograms/study/iot/STM32Progect-Car/User/API -IC:/developprograms/study/iot/STM32Progect-Car/User -IC:/developprograms/study/iot/STM32Progect-Car/Utils -IC:/developprograms/study/iot/STM32Progect-Car/Hardware
-  OBJECT_DIR = CMakeFiles\STM32Progect.dir
-  OBJECT_FILE_DIR = CMakeFiles\STM32Progect.dir\User
-
 build CMakeFiles/STM32Progect.dir/System/src/core_cm3.c.obj: C_COMPILER__STM32Progect_unscanned_Debug C$:/developprograms/study/iot/STM32Progect-Car/System/src/core_cm3.c || cmake_object_order_depends_target_STM32Progect
   DEP_FILE = CMakeFiles\STM32Progect.dir\System\src\core_cm3.c.obj.d
   FLAGS = -g -std=gnu11 -fdiagnostics-color=always
@@ -126,6 +119,13 @@ build CMakeFiles/STM32Progect.dir/System/src/system_stm32f10x.c.obj: C_COMPILER_
   OBJECT_DIR = CMakeFiles\STM32Progect.dir
   OBJECT_FILE_DIR = CMakeFiles\STM32Progect.dir\System\src
 
+build CMakeFiles/STM32Progect.dir/Utils/Delay.c.obj: C_COMPILER__STM32Progect_unscanned_Debug C$:/developprograms/study/iot/STM32Progect-Car/Utils/Delay.c || cmake_object_order_depends_target_STM32Progect
+  DEP_FILE = CMakeFiles\STM32Progect.dir\Utils\Delay.c.obj.d
+  FLAGS = -g -std=gnu11 -fdiagnostics-color=always
+  INCLUDES = -IC:/developprograms/study/iot/STM32Progect-Car/System/inc -IC:/developprograms/study/iot/STM32Progect-Car/Libraries/inc -IC:/developprograms/study/iot/STM32Progect-Car/Libraries/src -IC:/developprograms/study/iot/STM32Progect-Car/User/API -IC:/developprograms/study/iot/STM32Progect-Car/User -IC:/developprograms/study/iot/STM32Progect-Car/Utils -IC:/developprograms/study/iot/STM32Progect-Car/Hardware
+  OBJECT_DIR = CMakeFiles\STM32Progect.dir
+  OBJECT_FILE_DIR = CMakeFiles\STM32Progect.dir\Utils
+
 
 # =============================================================================
 # Link build statements for EXECUTABLE target STM32Progect
@@ -134,7 +134,7 @@ build CMakeFiles/STM32Progect.dir/System/src/system_stm32f10x.c.obj: C_COMPILER_
 #############################################
 # Link the executable STM32Progect.exe
 
-build STM32Progect.exe: C_EXECUTABLE_LINKER__STM32Progect_Debug CMakeFiles/STM32Progect.dir/User/API/LED.c.obj CMakeFiles/STM32Progect.dir/User/API/WIFI.c.obj CMakeFiles/STM32Progect.dir/User/API/motor.c.obj CMakeFiles/STM32Progect.dir/User/API/oled.c.obj CMakeFiles/STM32Progect.dir/User/Delay.c.obj CMakeFiles/STM32Progect.dir/User/main.c.obj CMakeFiles/STM32Progect.dir/User/stm32f10x_it.c.obj CMakeFiles/STM32Progect.dir/User/systemc.c.obj CMakeFiles/STM32Progect.dir/System/src/core_cm3.c.obj CMakeFiles/STM32Progect.dir/System/src/stm32f10x_it.c.obj CMakeFiles/STM32Progect.dir/System/src/system_stm32f10x.c.obj
+build STM32Progect.exe: C_EXECUTABLE_LINKER__STM32Progect_Debug CMakeFiles/STM32Progect.dir/User/API/LED.c.obj CMakeFiles/STM32Progect.dir/User/API/WIFI.c.obj CMakeFiles/STM32Progect.dir/User/API/motor.c.obj CMakeFiles/STM32Progect.dir/User/API/oled.c.obj CMakeFiles/STM32Progect.dir/User/Delay.c.obj CMakeFiles/STM32Progect.dir/User/main.c.obj CMakeFiles/STM32Progect.dir/User/stm32f10x_it.c.obj CMakeFiles/STM32Progect.dir/System/src/core_cm3.c.obj CMakeFiles/STM32Progect.dir/System/src/stm32f10x_it.c.obj CMakeFiles/STM32Progect.dir/System/src/system_stm32f10x.c.obj CMakeFiles/STM32Progect.dir/Utils/Delay.c.obj
   FLAGS = -g
   LINK_LIBRARIES = -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
   OBJECT_DIR = CMakeFiles\STM32Progect.dir

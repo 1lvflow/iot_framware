@@ -15,5 +15,4 @@ file(GLOB UTILS_SOURCES "Utils/*.c")
 add_executable(STM32Progect
         ${USER_SOURCES}
         ${SYSTEM_SOURCES}
-        Hardware
-        User/API/iot_msg.h)
+        ${UTILS_SOURCES})

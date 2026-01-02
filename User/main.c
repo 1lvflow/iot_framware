@@ -18,6 +18,7 @@
 
 #include "misc.h"
 #include "iot_msg.h"
+#include "motor.h"
 
 #define Control 1
 /**
@@ -68,7 +69,7 @@ static bool manage_mqtt_base_msg(char base_prefix[50])
 
                 // Copy first 8 bytes to command (UINT64)
                 memcpy(&net_packet.command, extracted_data, sizeof(UINT64));
-                
+
                 printf("net_packet command: %llu\r\n", net_packet.command);
                 // Set payload to point to data starting from byte 8
                 net_packet.payload = extracted_data + 8;
@@ -83,13 +84,17 @@ static void manageCarControl(UINT8* payload)
     struct CarControl car_control;
     memcpy(&car_control, payload, sizeof(car_control));
     printf("carControl HEX: ");
-    UINT8 buf[4] ;
-    memcpy(&buf,&car_control,sizeof(car_control));
+    UINT8 buf[4];
+    memcpy(&buf, &car_control, sizeof(car_control));
     for (uint16_t i = 0; i < 4; i++)
     {
         printf("%02X ", buf[i]);
     }
     printf("\r\n");
+    Wheel_Control(1, car_control.wheel1);
+    Wheel_Control(2, car_control.wheel2);
+    Wheel_Control(3, car_control.wheel3);
+    Wheel_Control(4, car_control.wheel4);
 }
 
 int main()
@@ -98,22 +103,19 @@ int main()
 
     USART2_Config(115200);
     USART1_Config(115200);
+    // Motor_Config();
     printf("power on \r\n");
     char* subTopic = "car_control_01";
     char base_prefix[50]; // Allocate enough memory for prefix
     sprintf(base_prefix, "+MQTTSUBRECV:%s,", subTopic);
     printf(base_prefix);
-    // OLED_Init();
-    // GPIO_Config();
     // CONNECT_TO_TCP("ASUS_2G","12345678900abDEF");
 
     CONNECT_TO_MQTT("ASUS_2G", "12345678900abDEF", subTopic);
-    // Motor_Config();
-    // OLED_ColorTurn(0);//0 normal display, 1 inverse color display
-    // OLED_DisplayTurn(0);//0 normal display, 1 screen flip display
+
+
     while (1)
     {
-#if Control
         if (wifi.buff_flag == 1 && CONNECT_FLEG == 1)
         {
             if (strstr((char*)wifi.BUFF, "ERROR=104") == NULL)
@@ -146,11 +148,5 @@ int main()
 
             WIFI_BUFF_MEMSET();
         }
-#else
-		if(wifi.buff_flag ==  1 && CONNECT_FLEG == 1)
-		{
-			wifi_rx_Control();
-		}
-#endif
     }
 }

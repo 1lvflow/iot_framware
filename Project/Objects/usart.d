@@ -36,6 +36,3 @@
 .\objects\usart.o: ..\User\API\USART.h
 .\objects\usart.o: ..\User\Delay.h
 .\objects\usart.o: ..\User\API\LED.h
-.\objects\usart.o: ..\User\API\oled.h
-.\objects\usart.o: C:\Program Files\Keil5\ARM\ARMCC\Bin\..\include\stdlib.h
-.\objects\usart.o: ..\User\API\motor.h

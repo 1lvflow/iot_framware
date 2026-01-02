@@ -7,9 +7,10 @@ void WIFI_BUFF_MEMSET(void)
 	wifi.buff_length = 0;
 }
 
-void WIFI_SEND(u8 *data)
+void WIFI_SEND(char *data)
 {
-	USART1_SEND(data,strlen((char *)data));
+	printf("sendLeng=%d\n",strlen(data));
+	USART1_SEND(data,strlen(data));
 }
 /**
  * 功能：检测WIFI的应答
@@ -35,7 +36,7 @@ uint8_t WIFI_CheckAck(char* src, char* dest, int timeout)
 		delay_ms(1);//延时1ms
 		if(wifi.buff_flag==1)
 		 {
-			check = strstr(wifi.BUFF,dest);
+			check = strstr((char *)wifi.BUFF,dest);
 			if(check != NULL)
 				return 1; 
 			WIFI_BUFF_MEMSET();//数据有误 清空		
@@ -58,7 +59,7 @@ uint8_t WIFI_CheckAck(char* src, char* dest, int timeout)
 void CONNECT_TO_TCP(u8* id,u8 *password)
 {
 	u8 buf[50];
-	WIFI_CheckAck("+++",id,1000); //确保其退出透传
+	WIFI_CheckAck("+++",(char *)id,1000); //确保其退出透传
 	printf("1");
 	while(!WIFI_CheckAck("AT+RESTORE\r\n","OK",5000));
 	printf("2");
@@ -83,7 +84,7 @@ void CONNECT_TO_UDP(u8* id,u8 *password)
 {
 	u8 buf[50];
 
-	WIFI_CheckAck("+++",id,1500); //确保其退出透传
+	WIFI_CheckAck("+++",(char *)id,1500); //确保其退出透传
 	while(!WIFI_CheckAck("AT+RESTORE\r\n","OK",5000));
 	while(!WIFI_CheckAck("AT\r\n","OK",1000));
 	while(!WIFI_CheckAck("AT+CWMODE=0\r\n","OK",2000)); 
@@ -163,7 +164,7 @@ void CONNECT_TO_MQTT(u8* id,u8 *password,u8 *subTopic)
 
 	printf("MQTT server connected\n");
 	sprintf((char *)buf,"AT+MQTTSUB=%s,0\r\n",subTopic);
-	while(!WIFI_CheckAck(buf,"OK",2000))
+	while(!WIFI_CheckAck((char *)buf,"OK",2000))
 	{
 		printf("Subscribing to topic...\n");
 	}
@@ -182,87 +183,6 @@ void CONNECT_TO_MQTT(u8* id,u8 *password,u8 *subTopic)
 	CONNECT_FLEG = 1;
 	printf("MQTT connection setup completed\n");
 }
-
-/****************************************
- *  屏幕显示： OLED_SHOW()  
- *                                      
- * 说明  ： 大夏龙雀科技
- *            WF24 
-*****************************************/
-void  OLED_SHOW()
-{
-		OLED_ShowChinese(10,0,0,16,1); 
-		OLED_ShowChinese(28,0,1,16,1);
-		OLED_ShowChinese(44,0,2,16,1);
-		OLED_ShowChinese(62,0,3,16,1);
-		OLED_ShowChinese(80,0,4,16,1);
-		OLED_ShowChinese(98,0,5,16,1);
-	  OLED_ShowString(44,16,"WF24",16,1);
-		OLED_Refresh();
-}
-/****************************************
- *  服务器接收判断函数： WIFI_Config()    
- *                                      
- *  LED开：1  LED关：2
- *  
- *  OLED开：3  OLED关：4
- *
- *  电机正转：5  电机反转：6 
-*****************************************/
-u8 Flag = 1;                  //客户端连接标志位
-void wifi_rx_Control(void)
-{
-		char *ptr = NULL;
-		u8  number;
-		if(wifi.buff_flag == 1)
-		{
-			if(strstr((char *)wifi.BUFF,"192.168.0")!=NULL)     //服务端接收数据判断
-			{
-						ptr = strrchr((char*)wifi.BUFF,',');           // 以最后一个,为准后面为数据
-
-					  if(strlen(ptr)-3==1)                      //判断接收到为一位数据   ,*\r\n
-						{
-							number = ptr[1]-'0';
-							switch(number)
-							{
-							 case 1: LED_OFF();  break;
-							 case 2: LED_ON();   break;
-							 case 3:OLED_SHOW(); break;
-							 case 4:OLED_Clear();break;
-							 case 5:Motor_Control1(); break;
-							 case 6:Motor_Control2(); break;
-							 case 7:Motor_Control3(); break;
-							 default:  return;
-							}						 
-						}
-			 }  
-			 else if(strstr((char *)wifi.BUFF,"RECV:test-app")!=NULL)
-			{
-				ptr = strrchr((char*)wifi.BUFF,',');           // 以最后一个,为准后面为数据
-
-						  if(strlen(ptr)-3==1)                      //判断接收到为一位数据   ,*\r\n
-							{
-								number = ptr[1]-'0';
-								switch(number)
-								{
-								 case 1: LED_OFF();  break;
-								 case 2: LED_ON();   break;
-								 case 3:OLED_SHOW(); break;
-								 case 4:OLED_Clear();break;
-								 case 5:Motor_Control1(); break;
-								 case 6:Motor_Control2(); break;
-								 case 7:Motor_Control3(); break;
-								 default:  return;
-								}						 
-							}
-				
-			}
-		}
-		
-		WIFI_BUFF_MEMSET();
-}
-
-
 
 
 

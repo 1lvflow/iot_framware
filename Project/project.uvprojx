@@ -558,11 +558,6 @@
               <FilePath>..\User\API\WIFI.c</FilePath>
             </File>
             <File>
-              <FileName>oled.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\User\API\oled.c</FilePath>
-            </File>
-            <File>
               <FileName>motor.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\User\API\motor.c</FilePath>
