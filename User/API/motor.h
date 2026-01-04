@@ -13,8 +13,8 @@
 #define WHEEL1_PIN1 GPIO_Pin_12
 #define WHEEL1_PIN2 GPIO_Pin_11
 // 轮子2：B5和B6
-#define WHEEL2_PIN1 GPIO_Pin_5
-#define WHEEL2_PIN2 GPIO_Pin_6
+#define WHEEL2_PIN1 GPIO_Pin_6
+#define WHEEL2_PIN2 GPIO_Pin_5
 // 轮子3：B15和B14
 #define WHEEL3_PIN1 GPIO_Pin_15
 #define WHEEL3_PIN2 GPIO_Pin_14
