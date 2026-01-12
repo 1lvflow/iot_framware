@@ -19,6 +19,7 @@
 #include "misc.h"
 #include "iot_msg.h"
 #include "motor.h"
+#include "LED.h"
 
 #define Control 1
 /**
@@ -100,6 +101,7 @@ int main()
     USART2_Config(115200);
     USART1_Config(115200);
     Motor_Config();
+    LED_MQTT_Init(); // 初始化MQTT LED (A6引脚)
     printf("power on \r\n");
     char* subTopic = "car_control_01";
     char base_prefix[50]; // Allocate enough memory for prefix
@@ -108,6 +110,9 @@ int main()
     // CONNECT_TO_TCP("ASUS_2G","12345678900abDEF");
 
     CONNECT_TO_MQTT("ASUS_2G", "12345678900abDEF", subTopic);
+    
+    // MQTT连接成功后，点亮LED
+    LED_MQTT_Control(1);
 
 
     while (1)

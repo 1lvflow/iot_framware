@@ -18,19 +18,19 @@ void Motor_Config(void)
     GPIO_InitStructure.GPIO_Mode = GPIO_Mode_Out_PP;
     GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz;
     
-    // 配置轮子1的引脚 (A8, A9)
+    // 配置轮子1的引脚 (A12, A11) - 连接L9110s驱动芯片
     GPIO_InitStructure.GPIO_Pin = WHEEL1_PIN1 | WHEEL1_PIN2;
     GPIO_Init(WHEEL1_PORT, &GPIO_InitStructure);
     
-    // 配置轮子2的引脚 (B5, B6)
+    // 配置轮子2的引脚 (B5, B6) - 连接L9110s驱动芯片
     GPIO_InitStructure.GPIO_Pin = WHEEL2_PIN1 | WHEEL2_PIN2;
     GPIO_Init(WHEEL2_PORT, &GPIO_InitStructure);
     
-    // 配置轮子3的引脚 (B15, B14)
+    // 配置轮子3的引脚 (B15, B14) - 连接L9110s驱动芯片
     GPIO_InitStructure.GPIO_Pin = WHEEL3_PIN1 | WHEEL3_PIN2;
     GPIO_Init(WHEEL3_PORT, &GPIO_InitStructure);
     
-    // 配置轮子4的引脚 (B13, B12)
+    // 配置轮子4的引脚 (B13, B12) - 连接L9110s驱动芯片
     GPIO_InitStructure.GPIO_Pin = WHEEL4_PIN1 | WHEEL4_PIN2;
     GPIO_Init(WHEEL4_PORT, &GPIO_InitStructure);
     
