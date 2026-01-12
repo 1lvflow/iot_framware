@@ -136,18 +136,11 @@ static void commandDownWork(char base_prefix[50])
     }
 }
 
-void updateTemp(void)
+static void sendCmd(UINT64 cmmmand,UINT8 * payload,UINT16 length)
 {
-    // 1秒延时
-    delay_ms(1000);
-
     struct ClientCmdPre cmdPre;
-    cmdPre.command = 4;
+    cmdPre.command = cmmmand;
     cmdPre.deviceId = deviceId;
-
-    struct Hygrothermograph hygrothermographl;
-    hygrothermographl.temp = 15.5;
-    hygrothermographl.humidity = 25.5;
     // 1. 清空数组
     memset(send_data, 0, sizeof(send_data));
     // 2. 复制cmdPre到数组
@@ -155,25 +148,34 @@ void updateTemp(void)
     memcpy(send_data + offset, &cmdPre, sizeof(cmdPre));
     offset += sizeof(cmdPre);
     // 3. 将hygrothermographl追加到数组后
-    memcpy(send_data + offset, &hygrothermographl, sizeof(hygrothermographl));
+    memcpy(send_data + offset, payload, length);
 
-    offset += sizeof(hygrothermographl);
+    offset += length;
     // 4. 追加\r\n
     send_data[offset++] = '\r';
     send_data[offset++] = '\n';
     printf("send_data=%d", offset);
 
     // 5. 发送数据
-
     u8 buf[50];
     sprintf((char*)buf, "AT+MQTTPUBRAW=%s,32,0,0\r\n", "update");
     while (!WIFI_CheckAck((char*)buf, "OK", 2000))
     {
         printf("publish topic err\n");
     }
-    // WIFI_SEND("MQTT_Connected\r\n");
-
     WIFI_SEND_DATA(send_data, offset);
+}
+
+void updateTemp(void)
+{
+    // 1秒延时
+    delay_ms(1000);
+
+    struct Hygrothermograph hygrothermographl;
+    hygrothermographl.temp = 20.7;
+    hygrothermographl.humidity = 2.5;
+
+    sendCmd(4, (UINT8*)&hygrothermographl, sizeof(hygrothermographl));
 }
 
 int main()
