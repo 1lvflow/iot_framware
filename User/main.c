@@ -32,6 +32,7 @@ static u8 send_data[BUFF_MAX];
 
 static UINT64 deviceId = 1000000011;
 char* subTopic = "car_control_";
+char* pubTopic = "update";
 char base_prefix[50]; // Allocate enough memory for prefix
 static bool manage_mqtt_base_msg(char base_prefix[50])
 {
@@ -158,7 +159,7 @@ static void sendCmd(UINT64 cmmmand,UINT8 * payload,UINT16 length)
 
     // 5. 发送数据
     u8 buf[50];
-    sprintf((char*)buf, "AT+MQTTPUBRAW=%s,32,0,0\r\n", "update");
+    sprintf((char*)buf, "AT+MQTTPUBRAW=%s,32,0,0\r\n", pubTopic);
     while (!WIFI_CheckAck((char*)buf, "OK", 2000))
     {
         printf("publish topic err\n");

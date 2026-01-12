@@ -176,11 +176,11 @@ void CONNECT_TO_MQTT(u8* id,u8 *password,u8 *subTopic)
 	}
 
 	printf("Topic subscribed\n");
-	sprintf((char*)buf, "AT+MQTTPUBRAW=%s,32,0,0\r\n", "update");
-	while (!WIFI_CheckAck((char*)buf, "OK", 2000))
-	{
-		printf("Setting publish topic...\n");
-	}
+	// sprintf((char*)buf, "AT+MQTTPUBRAW=%s,32,0,0\r\n", "update");
+	// while (!WIFI_CheckAck((char*)buf, "OK", 2000))
+	// {
+	// 	printf("Setting publish topic...\n");
+	// }
 
 	WIFI_SEND("MQTT_Connected\r\n");
 	WIFI_BUFF_MEMSET();
