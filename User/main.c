@@ -23,12 +23,16 @@
 
 #define Control 1
 /**
- * ���ս�����ָ��
+ *  接受缓存区域
  */
 static u8 extracted_data[BUFF_MAX];
-static uint16_t data_len; // ������ָ���
+static uint16_t data_len; // 去除前缀后数据长度
 static struct NetPacket net_packet;
+static u8 send_data[BUFF_MAX];
 
+static UINT64 deviceId = 1000000011;
+char* subTopic = "car_control_";
+char base_prefix[50]; // Allocate enough memory for prefix
 static bool manage_mqtt_base_msg(char base_prefix[50])
 {
     char* data_start = strstr((char*)wifi.BUFF, base_prefix);
@@ -94,6 +98,84 @@ static void manageCarControl(UINT8* payload)
     Wheel_Control(WHEEL4, car_control.wheel4);
 }
 
+/**
+ * 处理
+ * @param base_prefix
+ */
+static void commandDownWork(char base_prefix[50])
+{
+    if (wifi.buff_flag == 1 && CONNECT_FLEG == 1)
+    {
+        if (strstr((char*)wifi.BUFF, "ERROR=104") == NULL)
+        {
+            // printf("total_len = %d \n", wifi.buff_length);
+            // printf((char*)wifi.BUFF);
+            //
+            // // Print wifi.BUFF in hex format
+            // printf("HEX: ");
+            // for (uint16_t i = 0; i < wifi.buff_length; i++)
+            // {
+            //     printf("%02X ", wifi.BUFF[i]);
+            // }
+            // printf("\r\n");
+            if (manage_mqtt_base_msg(base_prefix))
+            {
+                switch (net_packet.command)
+                {
+                case 1:
+                    {
+                        manageCarControl(net_packet.payload);
+                    }
+                default:
+                    break;
+                }
+            };
+        }
+
+        WIFI_BUFF_MEMSET();
+    }
+}
+
+void updateTemp(void)
+{
+    // 1秒延时
+    delay_ms(1000);
+
+    struct ClientCmdPre cmdPre;
+    cmdPre.command = 4;
+    cmdPre.deviceId = deviceId;
+
+    struct Hygrothermograph hygrothermographl;
+    hygrothermographl.temp = 15.5;
+    hygrothermographl.humidity = 25.5;
+    // 1. 清空数组
+    memset(send_data, 0, sizeof(send_data));
+    // 2. 复制cmdPre到数组
+    uint16_t offset = 0;
+    memcpy(send_data + offset, &cmdPre, sizeof(cmdPre));
+    offset += sizeof(cmdPre);
+    // 3. 将hygrothermographl追加到数组后
+    memcpy(send_data + offset, &hygrothermographl, sizeof(hygrothermographl));
+
+    offset += sizeof(hygrothermographl);
+    // 4. 追加\r\n
+    send_data[offset++] = '\r';
+    send_data[offset++] = '\n';
+    printf("send_data=%d", offset);
+
+    // 5. 发送数据
+
+    u8 buf[50];
+    sprintf((char*)buf, "AT+MQTTPUBRAW=%s,32,0,0\r\n", "update");
+    while (!WIFI_CheckAck((char*)buf, "OK", 2000))
+    {
+        printf("publish topic err\n");
+    }
+    // WIFI_SEND("MQTT_Connected\r\n");
+
+    WIFI_SEND_DATA(send_data, offset);
+}
+
 int main()
 {
     NVIC_PriorityGroupConfig(NVIC_PriorityGroup_2); //Set interrupt priority group
@@ -103,51 +185,20 @@ int main()
     Motor_Config();
     LED_MQTT_Init(); // 初始化MQTT LED (A6引脚)
     printf("power on \r\n");
-    char* subTopic = "car_control_01";
-    char base_prefix[50]; // Allocate enough memory for prefix
-    sprintf(base_prefix, "+MQTTSUBRECV:%s,", subTopic);
+    sprintf(base_prefix, "+MQTTSUBRECV:%s%llu,", subTopic, deviceId);
     printf(base_prefix);
     // CONNECT_TO_TCP("ASUS_2G","12345678900abDEF");
 
     CONNECT_TO_MQTT("ASUS_2G", "12345678900abDEF", subTopic);
-    
+
+
     // MQTT连接成功后，点亮LED
     LED_MQTT_Control(1);
 
 
     while (1)
     {
-        if (wifi.buff_flag == 1 && CONNECT_FLEG == 1)
-        {
-            if (strstr((char*)wifi.BUFF, "ERROR=104") == NULL)
-            {
-                // printf("total_len = %d \n", wifi.buff_length);
-                // printf((char*)wifi.BUFF);
-                //
-                // // Print wifi.BUFF in hex format
-                // printf("HEX: ");
-                // for (uint16_t i = 0; i < wifi.buff_length; i++)
-                // {
-                //     printf("%02X ", wifi.BUFF[i]);
-                // }
-                // printf("\r\n");
-
-                // ����Ĭ��ָ��
-                if (manage_mqtt_base_msg(base_prefix))
-                {
-                    switch (net_packet.command)
-                    {
-                    case 1:
-                        {
-                            manageCarControl(net_packet.payload);
-                        }
-                    default:
-                        break;
-                    }
-                };
-            }
-
-            WIFI_BUFF_MEMSET();
-        }
+        commandDownWork(base_prefix);
+        updateTemp();
     }
 }

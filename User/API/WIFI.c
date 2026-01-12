@@ -12,6 +12,12 @@ void WIFI_SEND(char *data)
 	// printf("sendLeng=%d\n",strlen(data));
 	USART1_SEND(data,strlen(data));
 }
+
+
+void WIFI_SEND_DATA(u8* data, u16 length)
+{
+	USART1_SEND(data, length);
+}
 /**
  * 功能：检测WIFI的应答
  * 参数：
@@ -170,13 +176,11 @@ void CONNECT_TO_MQTT(u8* id,u8 *password,u8 *subTopic)
 	}
 
 	printf("Topic subscribed\n");
-
-	// while(!WIFI_CheckAck("AT+MQTTPUBRAW=%s,32,0,0\r\n","OK",2000))
-	// {
-	// 	printf("Setting publish topic...\n");
-	// }
-
-	// printf("Publish topic set\n");
+	sprintf((char*)buf, "AT+MQTTPUBRAW=%s,32,0,0\r\n", "update");
+	while (!WIFI_CheckAck((char*)buf, "OK", 2000))
+	{
+		printf("Setting publish topic...\n");
+	}
 
 	WIFI_SEND("MQTT_Connected\r\n");
 	WIFI_BUFF_MEMSET();

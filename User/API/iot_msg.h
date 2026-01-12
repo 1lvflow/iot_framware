@@ -13,7 +13,16 @@ struct NetPacket {
     UINT8 *payload; // 指令数据
 };
 
-// 正式协议内容，1字节排序
+struct ClientCmdPre {
+    UINT64 deviceId; // 设备id
+    UINT64 command; // 指令类型
+};
+
+struct Hygrothermograph{
+    float temp; // 恩度
+    float humidity; // 湿度
+};
+
 
 
 #pragma pack (1)

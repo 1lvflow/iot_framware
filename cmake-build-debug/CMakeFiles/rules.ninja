@@ -42,7 +42,7 @@ rule CUSTOM_COMMAND
 # Rule for re-running cmake.
 
 rule RERUN_CMAKE
-  command = "C:\Program Files\JetBrains\CLion 2025.3.1\bin\cmake\win\x64\bin\cmake.exe" --regenerate-during-build -SC:\developprograms\study\iot\STM32Progect-Car -BC:\developprograms\study\iot\STM32Progect-Car\cmake-build-debug
+  command = "C:\Program Files\JetBrains\CLion 2025.3.1\bin\cmake\win\x64\bin\cmake.exe" --regenerate-during-build -SC:\developprograms\study\iot\STM32Progect-Temp -BC:\developprograms\study\iot\STM32Progect-Temp\cmake-build-debug
   description = Re-running CMake...
   generator = 1
 
