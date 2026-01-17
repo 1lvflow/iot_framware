@@ -6,8 +6,13 @@
 #include <stm32f10x_usart.h>
 struct WIFI wifi;
 
-void USART1_Config(u32 bound)
-{
+void WIFI_BUFF_MEMSET(void) {
+    memset(wifi.BUFF, 0,BUFF_MAX);
+    wifi.buff_flag = 0;
+    wifi.buff_length = 0;
+}
+
+void USART1_Config(u32 bound) {
     RCC_APB2PeriphClockCmd(RCC_APB2Periph_USART1 | RCC_APB2Periph_GPIOA, ENABLE);
 
     GPIO_InitTypeDef GPIO_InitStructure;
@@ -52,8 +57,7 @@ void USART1_Config(u32 bound)
 }
 
 //Debug
-void USART2_Config(u32 bound)
-{
+void USART2_Config(u32 bound) {
     /* GPIO�˿����� */
     GPIO_InitTypeDef GPIO_InitStructure;
     USART_InitTypeDef USART_InitStructure;
@@ -87,19 +91,36 @@ void USART2_Config(u32 bound)
 }
 
 
-void USART1_IRQHandler(void)
-{
+void USART1_IRQHandler(void) {
     // �����жϵ�ʱ���ռ����ݰ�
 
-    if (USART_GetITStatus(USART1, USART_IT_RXNE) != RESET)
-    {
+    if (USART_GetITStatus(USART1, USART_IT_RXNE) != RESET) {
         USART_ClearITPendingBit(USART1, USART_IT_RXNE); //ֻUSART_ReceiveDataҲ����
 
-        wifi.BUFF[wifi.buff_length++] = USART_ReceiveData(USART1);
+        wifi.BUFF[wifi.buff_length] = USART_ReceiveData(USART1);
+        extern void wifiCallback(u8* buff, u16 length);
+
+
+        if (wifi.buff_length >= 1 && wifi.BUFF[wifi.buff_length] == '\n' && wifi.BUFF[wifi.buff_length - 1] == '\r') {
+            // 走回调函数，并且需要
+            wifi.buff_flag = 1;
+            wifiCallback(wifi.BUFF, wifi.buff_length);
+
+            WIFI_BUFF_MEMSET();
+        }
+        else if (wifi.buff_length >= BUFF_MAX) {
+            // 走回调
+            wifi.buff_flag = 1;
+            wifiCallback(wifi.BUFF, wifi.buff_length);
+
+            WIFI_BUFF_MEMSET();
+        }
+        else {
+            wifi.buff_length++;
+        }
     }
     // �����жϵ�ʱ��˵������û�����ˣ��ռ����
-    else if (USART_GetFlagStatus(USART1, USART_FLAG_IDLE) != RESET)
-    {
+    else if (USART_GetFlagStatus(USART1, USART_FLAG_IDLE) != RESET) {
         USART1->DR; //��λ
         wifi.buff_flag = 1;
     }
@@ -107,8 +128,7 @@ void USART1_IRQHandler(void)
 
 
 //�ض���C�⺯��printf�����ڣ��ض�����ʹ��printf����
-int fputc(int ch, FILE* f)
-{
+int fputc(int ch, FILE* f) {
     /* ����һ���ֽ����ݵ����� */
     USART_SendData(USART2, (uint8_t)ch);
     while (USART_GetFlagStatus(USART2,USART_FLAG_TXE) == RESET);
@@ -116,22 +136,18 @@ int fputc(int ch, FILE* f)
 }
 
 /* USART1�ַ������ͺ���*/
-void USART1_SEND(u8* data, u16 length)
-{
+void USART1_SEND(u8* data, u16 length) {
     u16 i;
-    for (i = 0; i < length; i++)
-    {
+    for (i = 0; i < length; i++) {
         USART_SendData(USART1, data[i]);
         while (USART_GetFlagStatus(USART1,USART_FLAG_TXE) == RESET);
     }
 }
 
 /* USART2�ַ������ͺ���*/
-void USART2_SEND(u8* data, u16 length)
-{
+void USART2_SEND(u8* data, u16 length) {
     u16 i;
-    for (i = 0; i < length; i++)
-    {
+    for (i = 0; i < length; i++) {
         USART_SendData(USART2, data[i]);
         while (USART_GetFlagStatus(USART2,USART_FLAG_TXE) == RESET);
     }

@@ -5,9 +5,10 @@
 #define      BUFF_MAX      526
 struct WIFI{
 	  u8  BUFF[BUFF_MAX];
-	  u8  buff_length;
+	  u16  buff_length;
 	  u8  buff_flag;
 };
+void WIFI_BUFF_MEMSET(void);
 void USART1_Config(u32 bound);
 void USART2_Config( u32 bound );
 void USART1_SEND(u8* data,u16 length);
