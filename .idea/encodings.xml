@@ -2,6 +2,7 @@
 <project version="4">
   <component name="Encoding">
     <file url="file://$PROJECT_DIR$/CMakeLists.txt" charset="GBK" />
+    <file url="file://$PROJECT_DIR$/User/API/USART.C" charset="GBK" />
     <file url="PROJECT" charset="GBK" />
   </component>
 </project>

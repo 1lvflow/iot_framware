@@ -36,7 +36,7 @@ static u8 send_data[BUFF_MAX];
 
 // 设备id
 #define SUBTOPIC "car_control_"
-#define DEVICE_ID 1000000011
+#define DEVICE_ID 1000000001
 
 // 使用字符串化拼接
 #define STRINGIFY(x) #x
@@ -177,6 +177,6 @@ int main() {
                car_control.wheel4);
         printf("\r\n");
         delay_ms(1000);
-        updateTemp();
+        // updateTemp();
     }
 }

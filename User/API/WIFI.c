@@ -152,7 +152,7 @@ void CONNECT_TO_MQTT(u8* id, u8* password, u8* subTopic) {
     // 	printf("Setting MQTT client ID...\n");
     // printf("MQTT client ID set\n");
 
-    while (!WIFI_CheckAck("AT+MQTTCONN=192.168.50.78,1885,0\r\n", "MQTTCONNECTED:", 2000)) {
+    while (!WIFI_CheckAck("AT+MQTTCONN=192.168.50.155,1885,0\r\n", "MQTTCONNECTED:", 2000)) {
         printf("Connecting to MQTT server...\n");
     }
 
