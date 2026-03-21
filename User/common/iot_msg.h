@@ -18,22 +18,13 @@ struct ClientCmdPre {
     UINT64 command; // 指令类型
 };
 
-struct Hygrothermograph {
-    float temp; // 恩度
-    float humidity; // 湿度
-    double light; // 湿度
-};
-
-
+// 小灯控制
 #pragma pack (1)
-// 定义消息结构体
-struct CarControl {
-    UINT8 wheel1; // 第一个轮子状态
-    UINT8 wheel2; //
-    UINT8 wheel3; //
-    UINT8 wheel4; //
+struct Light{
+    UINT8 red; // 红色灯
+    UINT8 blue; // 黄色灯
+    UINT8 green; // 绿色灯
 };
-
-
 #pragma pack()
+
 #endif //IOTMSG_H

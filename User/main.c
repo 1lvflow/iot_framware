@@ -18,8 +18,7 @@
 #include <stdlib.h>
 
 #include "misc.h"
-#include "iot_msg.h"
-#include "motor.h"
+#include "common/iot_msg.h"
 #include "LED.h"
 
 #define Control 1
@@ -35,8 +34,8 @@ static struct NetPacket net_packet;
 static u8 send_data[BUFF_MAX];
 
 // 设备id
-#define SUBTOPIC "car_control_"
-#define DEVICE_ID 1000000001
+#define SUBTOPIC "led_control_"
+#define DEVICE_ID 1000000015
 
 // 使用字符串化拼接
 #define STRINGIFY(x) #x
@@ -47,6 +46,11 @@ static u8 send_data[BUFF_MAX];
 char* pubTopic = "update";
 char base_prefix[50];
 static int mqtt_error_count = 0; // Allocate enough memory for prefix
+/**
+ * 处理mqtt 消息
+ * @param base_prefix
+ * @return
+ */
 static bool manage_mqtt_base_msg(char base_prefix[50]) {
     char* data_start = strstr((char*)wifi.BUFF, base_prefix);
     if (data_start != NULL) {
@@ -76,19 +80,14 @@ static bool manage_mqtt_base_msg(char base_prefix[50]) {
     }
 }
 
-struct CarControl car_control;
+struct Light ledControl;
 
-static void manageCarControl(UINT8* payload) {
-    memcpy(&car_control, payload, sizeof(car_control));
-
-    Wheel_Control(WHEEL1, car_control.wheel1);
-    Wheel_Control(WHEEL2, car_control.wheel2);
-    Wheel_Control(WHEEL3, car_control.wheel3);
-    Wheel_Control(WHEEL4, car_control.wheel4);
+static void manageLedControl(UINT8* payload) {
+    memcpy(&ledControl, payload, sizeof(ledControl));
 }
 
 /**
- * 处理
+ * 处理收到服务端数据
  * @param base_prefix
  */
 void commandDownWork() {
@@ -98,8 +97,8 @@ void commandDownWork() {
         if (strstr((char*)wifi.BUFF, "ERROR=104") == NULL) {
             if (manage_mqtt_base_msg(base_prefix)) {
                 switch (net_packet.command) {
-                case 1: {
-                    manageCarControl(net_packet.payload);
+                case 6: {
+                    manageLedControl(net_packet.payload);
                 }
                 default:
                     break;
@@ -109,18 +108,24 @@ void commandDownWork() {
     }
 }
 
-
-static void sendCmd(UINT64 cmmmand, UINT8* payload, UINT16 length) {
+/**
+ * 发送数据给服务端
+ * @param deviceId 设备编号
+ * @param cmmmand  命令id
+ * @param payload
+ * @param length   内容长度
+ */
+static void sendCmd(UINT64 deviceId, UINT64 cmmmand, UINT8* payload, UINT16 length) {
     struct ClientCmdPre cmdPre;
-    cmdPre.command = cmmmand;
     cmdPre.deviceId = DEVICE_ID;
+    cmdPre.command = cmmmand;
     // 1. 清空数组
     memset(send_data, 0, sizeof(send_data));
     // 2. 复制cmdPre到数组
     uint16_t offset = 0;
     memcpy(send_data + offset, &cmdPre, sizeof(cmdPre));
     offset += sizeof(cmdPre);
-    // 3. 将hygrothermographl追加到数组后
+    // 3. 将指令内容追加到数组后
     memcpy(send_data + offset, payload, length);
     offset += length;
     // 4. 追加\r\n
@@ -128,8 +133,6 @@ static void sendCmd(UINT64 cmmmand, UINT8* payload, UINT16 length) {
     send_data[offset++] = '\n';
 
     printf("send %d\n", offset);
-
-
     // 5. 发送数据
     u8 buf[50];
     sprintf((char*)buf, "AT+MQTTPUBRAW=%s,32,0,0\r\n", pubTopic);
@@ -137,7 +140,7 @@ static void sendCmd(UINT64 cmmmand, UINT8* payload, UINT16 length) {
         printf("publish topic err\n");
         mqtt_error_count++;
         if (mqtt_error_count >= 3) {
-            CONNECT_TO_MQTT("ASUS_2G", "12345678900abDEF", SUB_DEVICE_TOPIC);
+            CONNECT_TO_MQTT("ASUS_2G", "12345678900abDEF", SUB_DEVICE_TOPIC, "192.168.50.155,1885");
             LED_MQTT_Control(1);
             mqtt_error_count = 0;
         }
@@ -145,36 +148,23 @@ static void sendCmd(UINT64 cmmmand, UINT8* payload, UINT16 length) {
     WIFI_SEND_DATA(send_data, offset);
 }
 
-void updateTemp(void) {
-    struct Hygrothermograph hygrothermographl;
-    hygrothermographl.temp = 18.7 + (rand() % 40) / 10.0;
-    hygrothermographl.humidity = 1.5 + (rand() % 20) / 10.0;
-    hygrothermographl.light = 45 + rand() % 20;
-
-    sendCmd(4, (UINT8*)&hygrothermographl, sizeof(hygrothermographl));
-}
 
 int main() {
     NVIC_PriorityGroupConfig(NVIC_PriorityGroup_2); //Set interrupt priority group
 
     USART2_Config(115200);
     USART1_Config(115200);
-    Motor_Config();
     LED_MQTT_Init(); // 初始化MQTT LED (A6引脚)
     printf("power on \r\n");
     sprintf(base_prefix, "+MQTTSUBRECV:%s,", SUB_DEVICE_TOPIC);
     printf(base_prefix);
 
-
-    CONNECT_TO_MQTT("ASUS_2G", "12345678900abDEF", SUB_DEVICE_TOPIC);
-
+    CONNECT_TO_MQTT("ASUS_2G", "12345678900abDEF", SUB_DEVICE_TOPIC, "192.168.50.155,1885");
 
     // MQTT连接成功后，点亮LED
     LED_MQTT_Control(1);
 
     while (1) {
-        printf("w1=%d,w2=%d,w3=%d,w4=%d \n", car_control.wheel1, car_control.wheel2, car_control.wheel3,
-               car_control.wheel4);
         printf("\r\n");
         delay_ms(1000);
         // updateTemp();

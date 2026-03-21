@@ -27,10 +27,13 @@ uint8_t WIFI_CheckAck(char* src, char* dest, int timeout) {
     destCheck = dest;
     check = NULL;
     WIFI_SEND(src);
-    while (timeout--) {
+    while (timeout--)
+    {
         delay_ms(1); //延时1ms
-        if (wifi.buff_flag == 1) {
-            if (check != NULL) {
+        if (wifi.buff_flag == 1)
+        {
+            if (check != NULL)
+            {
                 return 1;
             }
         }
@@ -41,8 +44,10 @@ uint8_t WIFI_CheckAck(char* src, char* dest, int timeout) {
 extern void commandDownWork();
 
 void wifiCallback(u8* buff, u16 length) {
-    if (wifi.buff_flag == 1) {
-        if (check == NULL) {
+    if (wifi.buff_flag == 1)
+    {
+        if (check == NULL)
+        {
             check = strstr((char*)wifi.BUFF, destCheck);
         }
         commandDownWork();
@@ -97,52 +102,40 @@ void CONNECT_TO_UDP(u8* id, u8* password) {
     WIFI_SEND(":Connected\r\n");
 }
 
-// void CONNECT_TO_MQTT(u8* id,u8 *password)
-// {
-// 	u8 buf[50];
-// 	while(!WIFI_CheckAck("AT+MQTTCLEAN\r\n","OK",1000));
-// 	while(!WIFI_CheckAck("AT+RESTORE\r\n","OK",5000));
-// 	while(!WIFI_CheckAck("AT\r\n","OK",1000));
-// 	while(!WIFI_CheckAck("AT+CWMODE=0\r\n","OK",2000)); //STA模式
-// 	sprintf((char *)buf,"AT+CWJAP=%s,%s\r\n",id,password);
-// 	while(!WIFI_CheckAck((char *)buf,"+CWJAP:1,",5000));//连接WIFI
-// 	while(!WIFI_CheckAck("AT+MQTTLONGCLIENTID=WF-TEST2\r\n","OK",1000)!=0);//配置 MQTT 客户端所需的客户端 ID、用户名和密码
-// 	while(!WIFI_CheckAck("AT+MQTTCONN=192.168.50.78,1885,0\r\n","MQTTCONNECTED:",2000)!=0);//连接 MQTT 服务器
-// 	while(!WIFI_CheckAck("AT+MQTTSUB=test,0\r\n","OK",2000)!=0);//订阅主题 test-app
-// 	while(!WIFI_CheckAck("AT+MQTTPUBRAW=test-w,32,0,0\r\n","OK",2000)!=0);
-// 	WIFI_SEND("MQTT_Connected\r\n");
-// 	WIFI_BUFF_MEMSET();
-// 	CONNECT_FLEG = 1;
-// }
 
-void CONNECT_TO_MQTT(u8* id, u8* password, u8* subTopic) {
+void CONNECT_TO_MQTT(u8* id, u8* password, u8* subTopic, u8* mqttHost) {
     u8 buf[50];
     printf("Starting MQTT connection setup...\n");
-    while (!WIFI_CheckAck("AT+MQTTCLEAN\r\n", "OK", 1000)) {
+    while (!WIFI_CheckAck("AT+MQTTCLEAN\r\n", "OK", 1000))
+    {
         printf("Cleaning MQTT configuration...\n");
     }
     printf("MQTT configuration cleaned\n");
 
-    while (!WIFI_CheckAck("AT+RESTORE\r\n", "OK", 5000)) {
+    while (!WIFI_CheckAck("AT+RESTORE\r\n", "OK", 5000))
+    {
         printf("Restoring WiFi module...\n");
     }
 
     printf("WiFi module restored\n");
 
-    while (!WIFI_CheckAck("AT\r\n", "OK", 1000)) {
+    while (!WIFI_CheckAck("AT\r\n", "OK", 1000))
+    {
         printf("Checking AT command...\n");
     }
 
     printf("AT command OK\n");
 
-    while (!WIFI_CheckAck("AT+CWMODE=0\r\n", "OK", 2000)) {
+    while (!WIFI_CheckAck("AT+CWMODE=0\r\n", "OK", 2000))
+    {
         printf("Setting STA mode...\n");
     }
 
     printf("STA mode set\n");
 
     sprintf((char*)buf, "AT+CWJAP=%s,%s\r\n", id, password);
-    while (!WIFI_CheckAck((char*)buf, "+CWJAP:1,", 5000)) {
+    while (!WIFI_CheckAck((char*)buf, "+CWJAP:1,", 5000))
+    {
         printf("Connecting to WiFi...\n");
     }
 
@@ -151,14 +144,16 @@ void CONNECT_TO_MQTT(u8* id, u8* password, u8* subTopic) {
     // while(!WIFI_CheckAck("AT+MQTTLONGCLIENTID=WF-TEST2\r\n","OK",1000))
     // 	printf("Setting MQTT client ID...\n");
     // printf("MQTT client ID set\n");
-
-    while (!WIFI_CheckAck("AT+MQTTCONN=192.168.50.155,1885,0\r\n", "MQTTCONNECTED:", 2000)) {
+    sprintf((char*)buf, "AT+MQTTCONN=%s,0\r\n", mqttHost);
+    while (!WIFI_CheckAck(buf, "MQTTCONNECTED:", 2000))
+    {
         printf("Connecting to MQTT server...\n");
     }
 
     printf("MQTT server connected\n");
     sprintf((char*)buf, "AT+MQTTSUB=%s,1\r\n", subTopic);
-    while (!WIFI_CheckAck((char*)buf, "OK", 2000)) {
+    while (!WIFI_CheckAck((char*)buf, "OK", 2000))
+    {
         printf("Subscribing to topic %s\n", subTopic);
     }
     printf("Topic subscribed %s\n", subTopic);

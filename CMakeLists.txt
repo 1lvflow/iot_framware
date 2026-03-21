@@ -15,4 +15,7 @@ file(GLOB UTILS_SOURCES "Utils/*.c")
 add_executable(STM32Progect
         ${USER_SOURCES}
         ${SYSTEM_SOURCES}
-        ${UTILS_SOURCES})
+        ${UTILS_SOURCES}
+        User/common/systemc.h
+        User/common/net.c
+        User/common/net.h)
