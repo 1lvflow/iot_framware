@@ -12,6 +12,10 @@ void WIFI_BUFF_MEMSET(void) {
     wifi.buff_length = 0;
 }
 
+/**
+ * wifi
+ * @param bound
+ */
 void USART1_Config(u32 bound) {
     RCC_APB2PeriphClockCmd(RCC_APB2Periph_USART1 | RCC_APB2Periph_GPIOA, ENABLE);
 

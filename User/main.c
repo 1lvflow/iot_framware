@@ -10,7 +10,7 @@
 #include "main.h"
 #include "misc.h"
 #include "common/iot_msg.h"
-#include "LED.h"
+#include "API/LED.h"
 #include "common/iot_net.h"
 
 /**
@@ -23,6 +23,8 @@ struct Light ledControl;
 
 static void manageLedControl(UINT8* payload) {
     memcpy(&ledControl, payload, sizeof(ledControl));
+    // 控制 RGB LED
+    LED_RGB_Control(ledControl.red, ledControl.blue, ledControl.green);
 }
 
 /**
@@ -54,6 +56,7 @@ int main() {
     USART2_Config(115200);
     USART1_Config(115200);
     LED_MQTT_Init(); // 初始化MQTT LED (A6引脚)
+    LED_RGB_Init(); // 初始化RGB LED
     printf("power on \r\n");
     // 初始化协议层
     iot_net_init(send_data, SEND_DATA_LENGTH);

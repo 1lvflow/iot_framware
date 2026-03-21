@@ -89,6 +89,7 @@ static bool manage_mqtt_base_msg() {
             }
         }
     }
+    return false;
 }
 
 
@@ -241,6 +242,7 @@ int iot_net_send(UINT8* topic, UINT8* data, uint16_t length) {
             mqtt_error_count = 0;
         }
     }
+    return 0;
 }
 
 /**

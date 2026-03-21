@@ -31,6 +31,9 @@ static int mqtt_error_count = 0; // Allocate enough memory for prefix
  */
 #define SEND_DATA_LENGTH 600
 static UINT8 send_data[SEND_DATA_LENGTH];
+
+
+// =================================================需要外部实现的接口start===========================================
 /**
  * 需要外部实现
  * @brief 初始化协议层
@@ -72,9 +75,10 @@ int iot_net_send(UINT8* topic, UINT8* data, uint16_t length);
  * @brief 注册MQTT消息回调函数
  * @param callback 回调函数
  */
-typedef void (*iot_message_callback_t)(UINT8* payload, UINT16 length);
+typedef void (*iot_message_callback_t)(UINT8* receive_data, UINT16 data_length);
 void iot_net_register_callback(iot_message_callback_t callback);
 
+// =================================================需要外部实现的接口end===========================================
 
 // =================================================协议解析层需要处理的内容===========================================
 /**
