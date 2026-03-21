@@ -1,4 +1,25 @@
+#include <stdbool.h>
+
 #include "wifi.h"
+#include "common/iot_net.h"
+
+static char mqtt_prefix[50]; // mqtt wifiæ¨¡ç»„å›ºå®šat å†…å®¹
+static char* subscraper_topic;
+
+
+static u8* receive_data;
+static u16 receive_data_cache_size; // æ¥å—ç¼“å†²åŒºå¤§å°
+static uint16_t rec_data_len; // å»é™¤å‰ç¼€åæ•°æ®é•¿åº¦
+static iot_message_callback_t message_callback = NULL;
+
+/**
+ * è¯¥wifiéœ€è¦é€šè¿‡è®¢é˜…çš„è®¾å¤‡idå¯¹åº”topic åˆ‡åˆ†atæŒ‡ä»¤
+ * @param sub_topic
+ */
+void WIFI_INIT(char* sub_topic) {
+    subscraper_topic = sub_topic;
+    sprintf(mqtt_prefix, "+MQTTSUBRECV:%s,", sub_topic);
+}
 
 void WIFI_SEND(char* data) {
     USART1_SEND(data, strlen(data));
@@ -10,63 +31,95 @@ void WIFI_SEND_DATA(u8* data, u16 length) {
 }
 
 /**
- * ¹¦ÄÜ£º¼ì²âWIFIµÄÓ¦´ğ
- * ²ÎÊı£º
- *			 src£ºWIFI½ÓÊÕµ½Êı¾İµÄ»º´æÇø
- *       dest£ºÒª¼ì²âµÄÓ¦´ğĞÅºÅ
- *       timeout: µÈ´ıÓ¦´ğĞÅºÅµÄ²éÑ¯³¬Ê±Ê±¼ä
- * ·µ»ØÖµ£º
-        1 ´ú±íÖ¸Áî³É¹¦
-		0 ´ú±íÏìÓ¦³¬Ê±
+ * åŠŸèƒ½ï¼šæ£€æµ‹WIFIçš„åº”ç­”
+ * å‚æ•°ï¼š
+ *			 srcï¼šWIFIæ¥æ”¶åˆ°æ•°æ®çš„ç¼“å­˜åŒº
+ *       destï¼šè¦æ£€æµ‹çš„åº”ç­”ä¿¡å·
+ *       timeout: ç­‰å¾…åº”ç­”ä¿¡å·çš„æŸ¥è¯¢è¶…æ—¶æ—¶é—´
+ * è¿”å›å€¼ï¼š
+        1 ä»£è¡¨æŒ‡ä»¤æˆåŠŸ
+		0 ä»£è¡¨å“åº”è¶…æ—¶
  *
  */
 static char* destCheck;
 static char* check = NULL;
 
+
 uint8_t WIFI_CheckAck(char* src, char* dest, int timeout) {
     destCheck = dest;
     check = NULL;
     WIFI_SEND(src);
-    while (timeout--)
-    {
-        delay_ms(1); //ÑÓÊ±1ms
-        if (wifi.buff_flag == 1)
-        {
-            if (check != NULL)
-            {
+    while (timeout--) {
+        delay_ms(1); //å»¶æ—¶1ms
+        if (wifi.buff_flag == 1) {
+            if (check != NULL) {
                 return 1;
             }
         }
     }
-    return 0; //³¬Ê±
+    return 0; //è¶…æ—¶
 }
 
-extern void commandDownWork();
+
+/**
+ * å¤„ç†mqtt æ¶ˆæ¯
+ * @param base_prefix
+ * @return
+ */
+static bool manage_mqtt_base_msg() {
+    char* data_start = strstr((char*)wifi.BUFF, mqtt_prefix);
+    if (data_start != NULL) {
+        // Calculate base prefix length
+        uint16_t base_len = strlen(mqtt_prefix);
+
+        // Find the second comma after base prefix (dynamic number ends here)
+        char* second_comma = strchr(data_start + base_len, ',');
+        if (second_comma != NULL) {
+            // Calculate total prefix length (including dynamic number)
+            uint16_t prefix_len = second_comma - (char*)data_start + 1;
+            rec_data_len = wifi.buff_length - (data_start - (char*)wifi.BUFF) - prefix_len;
+
+            // Print prefix length and data length
+            // printf("Prefix Length: %d, Data Length: %d\r\n", prefix_len, data_len);
+
+            if (rec_data_len > 0) {
+                // Extract data to a new byte array
+                memcpy(receive_data, data_start + prefix_len, rec_data_len);
+                return true;
+            }
+        }
+    }
+}
+
 
 void wifiCallback(u8* buff, u16 length) {
-    if (wifi.buff_flag == 1)
-    {
-        if (check == NULL)
-        {
+    if (wifi.buff_flag == 1) {
+        if (check == NULL) {
             check = strstr((char*)wifi.BUFF, destCheck);
         }
-        commandDownWork();
+        if (strstr((char*)wifi.BUFF, "ERROR=104") == NULL) {
+            if (manage_mqtt_base_msg()) {
+                if (message_callback) {
+                    message_callback(receive_data, rec_data_len);
+                }
+            };
+        }
     }
 }
 
 /**
- * ¹¦ÄÜ£ºÁ¬½ÓÖÁTCPÍøÂç½øĞĞÍ¨ĞÅ
- * ²ÎÊı£º
- *		 id:WIFIÃû³Æ
- *       password:WIFIÃÜÂë
- * ·µ»ØÖµ£º
-        1 ´ú±íÖ¸Áî³É¹¦
-		0 ´ú±íÏìÓ¦³¬Ê±
+ * åŠŸèƒ½ï¼šè¿æ¥è‡³TCPç½‘ç»œè¿›è¡Œé€šä¿¡
+ * å‚æ•°ï¼š
+ *		 id:WIFIåç§°
+ *       password:WIFIå¯†ç 
+ * è¿”å›å€¼ï¼š
+        1 ä»£è¡¨æŒ‡ä»¤æˆåŠŸ
+		0 ä»£è¡¨å“åº”è¶…æ—¶
  *
  */
 void CONNECT_TO_TCP(u8* id, u8* password) {
     u8 buf[50];
-    WIFI_CheckAck("+++", (char*)id, 1000); //È·±£ÆäÍË³öÍ¸´«
+    WIFI_CheckAck("+++", (char*)id, 1000); //ç¡®ä¿å…¶é€€å‡ºé€ä¼ 
     printf("1");
     while (!WIFI_CheckAck("AT+RESTORE\r\n", "OK", 5000));
     printf("2");
@@ -89,7 +142,7 @@ void CONNECT_TO_TCP(u8* id, u8* password) {
 void CONNECT_TO_UDP(u8* id, u8* password) {
     u8 buf[50];
 
-    WIFI_CheckAck("+++", (char*)id, 1500); //È·±£ÆäÍË³öÍ¸´«
+    WIFI_CheckAck("+++", (char*)id, 1500); //ç¡®ä¿å…¶é€€å‡ºé€ä¼ 
     while (!WIFI_CheckAck("AT+RESTORE\r\n", "OK", 5000));
     while (!WIFI_CheckAck("AT\r\n", "OK", 1000));
     while (!WIFI_CheckAck("AT+CWMODE=0\r\n", "OK", 2000));
@@ -97,7 +150,7 @@ void CONNECT_TO_UDP(u8* id, u8* password) {
     while (!WIFI_CheckAck((char*)buf, "+CWJAP:1,", 5000));
     while (!WIFI_CheckAck("AT+CIPMODE=1\r\n", "OK", 1000) != 0);
     while (!WIFI_CheckAck("AT+CIPSTART=UDP,192.168.0.146,2345,1112,0\r\n", "+CIPSTART:1", 3000));
-    //192.168.0.150,2345ÎªIPµØÖ· 2345 ¶Ë¿ÚºÅ1112 ÊÇÄ£¿éÉèÖÃµÄ¶Ë¿ÚºÅ 0 UDP¹Ì¶¨Ä¿±êÄ£Ê½
+    //192.168.0.150,2345ä¸ºIPåœ°å€ 2345 ç«¯å£å·1112 æ˜¯æ¨¡å—è®¾ç½®çš„ç«¯å£å· 0 UDPå›ºå®šç›®æ ‡æ¨¡å¼
     while (!WIFI_CheckAck("AT+CIPSEND\r\n", "OK", 1000));
     WIFI_SEND(":Connected\r\n");
 }
@@ -106,36 +159,31 @@ void CONNECT_TO_UDP(u8* id, u8* password) {
 void CONNECT_TO_MQTT(u8* id, u8* password, u8* subTopic, u8* mqttHost) {
     u8 buf[50];
     printf("Starting MQTT connection setup...\n");
-    while (!WIFI_CheckAck("AT+MQTTCLEAN\r\n", "OK", 1000))
-    {
+    while (!WIFI_CheckAck("AT+MQTTCLEAN\r\n", "OK", 1000)) {
         printf("Cleaning MQTT configuration...\n");
     }
     printf("MQTT configuration cleaned\n");
 
-    while (!WIFI_CheckAck("AT+RESTORE\r\n", "OK", 5000))
-    {
+    while (!WIFI_CheckAck("AT+RESTORE\r\n", "OK", 5000)) {
         printf("Restoring WiFi module...\n");
     }
 
     printf("WiFi module restored\n");
 
-    while (!WIFI_CheckAck("AT\r\n", "OK", 1000))
-    {
+    while (!WIFI_CheckAck("AT\r\n", "OK", 1000)) {
         printf("Checking AT command...\n");
     }
 
     printf("AT command OK\n");
 
-    while (!WIFI_CheckAck("AT+CWMODE=0\r\n", "OK", 2000))
-    {
+    while (!WIFI_CheckAck("AT+CWMODE=0\r\n", "OK", 2000)) {
         printf("Setting STA mode...\n");
     }
 
     printf("STA mode set\n");
 
     sprintf((char*)buf, "AT+CWJAP=%s,%s\r\n", id, password);
-    while (!WIFI_CheckAck((char*)buf, "+CWJAP:1,", 5000))
-    {
+    while (!WIFI_CheckAck((char*)buf, "+CWJAP:1,", 5000)) {
         printf("Connecting to WiFi...\n");
     }
 
@@ -145,15 +193,13 @@ void CONNECT_TO_MQTT(u8* id, u8* password, u8* subTopic, u8* mqttHost) {
     // 	printf("Setting MQTT client ID...\n");
     // printf("MQTT client ID set\n");
     sprintf((char*)buf, "AT+MQTTCONN=%s,0\r\n", mqttHost);
-    while (!WIFI_CheckAck(buf, "MQTTCONNECTED:", 2000))
-    {
+    while (!WIFI_CheckAck(buf, "MQTTCONNECTED:", 2000)) {
         printf("Connecting to MQTT server...\n");
     }
 
     printf("MQTT server connected\n");
     sprintf((char*)buf, "AT+MQTTSUB=%s,1\r\n", subTopic);
-    while (!WIFI_CheckAck((char*)buf, "OK", 2000))
-    {
+    while (!WIFI_CheckAck((char*)buf, "OK", 2000)) {
         printf("Subscribing to topic %s\n", subTopic);
     }
     printf("Topic subscribed %s\n", subTopic);
@@ -163,4 +209,69 @@ void CONNECT_TO_MQTT(u8* id, u8* password, u8* subTopic, u8* mqttHost) {
     // 	printf("Setting publish topic...\n");
     // }
     printf("MQTT connection setup completed\n");
+}
+
+int MQTT_SEND_DATA(UINT8* topic, UINT8* data, uint16_t length) {
+    // è°ƒç”¨å…·ä½“çš„WIFIæ¨¡å—å®ç°å‘é€é€»è¾‘
+    u8 buf[50];
+    sprintf((char*)buf, "AT+MQTTPUBRAW=%s,32,0,0\r\n", topic);
+    if (WIFI_CheckAck((char*)buf, "OK", 2000)) {
+        WIFI_SEND_DATA(data, length);
+        return 0;
+    }
+    return -1;
+}
+
+
+/**
+ * @brief å‘æŒ‡å®šä¸»é¢˜å‘é€æ•°æ®
+ * @param topic ä¸»é¢˜åç§°
+ * @param data æ•°æ®
+ * @param length æ•°æ®é•¿åº¦
+ * @return 0æˆåŠŸï¼Œå…¶ä»–å¤±è´¥
+ */
+int iot_net_send(UINT8* topic, UINT8* data, uint16_t length) {
+    // 5. å‘é€æ•°æ®
+    if (MQTT_SEND_DATA((UINT8*)topic, data, length) != 0) {
+        printf("publish topic err\n");
+        mqtt_error_count++;
+        if (mqtt_error_count >= 3) {
+            iot_net_connect_mqtt(WIFI_SSID, WIFI_PWD, SUB_DEVICE_TOPIC,MQTT_HOST_PORT);
+            LED_MQTT_Control(1);
+            mqtt_error_count = 0;
+        }
+    }
+}
+
+/**
+ * åˆå§‹åŒ–æ¥å—ç¼“å†²åŒº
+ * @param receive_buffer
+ * @param receive_buffer_size
+ */
+void iot_net_init(UINT8* receive_buffer, uint16_t receive_buffer_size) {
+    receive_data = receive_buffer;
+    receive_data_cache_size = receive_buffer_size;
+}
+
+/**
+ * @brief æ³¨å†ŒMQTTæ¶ˆæ¯å›è°ƒå‡½æ•°
+ * @param callback å›è°ƒå‡½æ•°
+ */
+void iot_net_register_callback(iot_message_callback_t callback) {
+    message_callback = callback;
+}
+
+
+/**
+ * @brief è¿æ¥åˆ°MQTTæœåŠ¡å™¨
+ * @param ssid WiFiåç§°
+ * @param password WiFiå¯†ç 
+ * @param broker_ip MQTTæœåŠ¡å™¨IP
+ * @param broker_port MQTTæœåŠ¡å™¨ç«¯å£
+ * @return 0æˆåŠŸï¼Œå…¶ä»–å¤±è´¥
+ */
+int iot_net_connect_mqtt(UINT8* ssid, UINT8* password, UINT8* subTopic, UINT8* mqttHost) {
+    // è°ƒç”¨å…·ä½“çš„WIFIæ¨¡å—å®ç°
+    CONNECT_TO_MQTT(ssid, password, subTopic, mqttHost);
+    return 0;
 }

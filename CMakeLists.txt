@@ -17,5 +17,5 @@ add_executable(STM32Progect
         ${SYSTEM_SOURCES}
         ${UTILS_SOURCES}
         User/common/systemc.h
-        User/common/net.c
-        User/common/net.h)
+        User/common/iot_net.h
+        User/common/iot_net.c)

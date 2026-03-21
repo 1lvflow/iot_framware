@@ -2,7 +2,7 @@
 #define _USART_H_
 #include "sys.h"
 #include "WIFI.h"
-#define      BUFF_MAX      526
+#define      BUFF_MAX      600
 struct WIFI{
 	  u8  BUFF[BUFF_MAX];
 	  u16  buff_length;
