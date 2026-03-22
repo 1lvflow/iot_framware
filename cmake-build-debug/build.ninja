@@ -121,17 +121,9 @@ build CMakeFiles/STM32Progect.dir/Utils/Delay.c.obj: C_COMPILER__STM32Progect_un
   OBJECT_DIR = CMakeFiles\STM32Progect.dir
   OBJECT_FILE_DIR = CMakeFiles\STM32Progect.dir\Utils
 
-build CMakeFiles/STM32Progect.dir/User/common/net.c.obj: C_COMPILER__STM32Progect_unscanned_Debug C$:/developprograms/study/iot/STM32Progect-Temp/User/common/net.c || cmake_object_order_depends_target_STM32Progect
+build CMakeFiles/STM32Progect.dir/User/common/iot_net.c.obj: C_COMPILER__STM32Progect_unscanned_Debug C$:/developprograms/study/iot/STM32Progect-Temp/User/common/iot_net.c || cmake_object_order_depends_target_STM32Progect
   CONFIG = Debug
-  DEP_FILE = CMakeFiles\STM32Progect.dir\User\common\net.c.obj.d
-  FLAGS = -g -std=gnu11 -fdiagnostics-color=always
-  INCLUDES = -IC:/developprograms/study/iot/STM32Progect-Temp/System/inc -IC:/developprograms/study/iot/STM32Progect-Temp/Libraries/inc -IC:/developprograms/study/iot/STM32Progect-Temp/Libraries/src -IC:/developprograms/study/iot/STM32Progect-Temp/User/API -IC:/developprograms/study/iot/STM32Progect-Temp/User -IC:/developprograms/study/iot/STM32Progect-Temp/Utils -IC:/developprograms/study/iot/STM32Progect-Temp/Hardware
-  OBJECT_DIR = CMakeFiles\STM32Progect.dir
-  OBJECT_FILE_DIR = CMakeFiles\STM32Progect.dir\User\common
-
-build CMakeFiles/STM32Progect.dir/User/common/iot_protocol.c.obj: C_COMPILER__STM32Progect_unscanned_Debug C$:/developprograms/study/iot/STM32Progect-Temp/User/common/iot_protocol.c || cmake_object_order_depends_target_STM32Progect
-  CONFIG = Debug
-  DEP_FILE = CMakeFiles\STM32Progect.dir\User\common\iot_protocol.c.obj.d
+  DEP_FILE = CMakeFiles\STM32Progect.dir\User\common\iot_net.c.obj.d
   FLAGS = -g -std=gnu11 -fdiagnostics-color=always
   INCLUDES = -IC:/developprograms/study/iot/STM32Progect-Temp/System/inc -IC:/developprograms/study/iot/STM32Progect-Temp/Libraries/inc -IC:/developprograms/study/iot/STM32Progect-Temp/Libraries/src -IC:/developprograms/study/iot/STM32Progect-Temp/User/API -IC:/developprograms/study/iot/STM32Progect-Temp/User -IC:/developprograms/study/iot/STM32Progect-Temp/Utils -IC:/developprograms/study/iot/STM32Progect-Temp/Hardware
   OBJECT_DIR = CMakeFiles\STM32Progect.dir
@@ -145,7 +137,7 @@ build CMakeFiles/STM32Progect.dir/User/common/iot_protocol.c.obj: C_COMPILER__ST
 #############################################
 # Link the executable STM32Progect.exe
 
-build STM32Progect.exe: C_EXECUTABLE_LINKER__STM32Progect_Debug CMakeFiles/STM32Progect.dir/User/API/LED.c.obj CMakeFiles/STM32Progect.dir/User/API/WIFI.c.obj CMakeFiles/STM32Progect.dir/User/Delay.c.obj CMakeFiles/STM32Progect.dir/User/main.c.obj CMakeFiles/STM32Progect.dir/User/stm32f10x_it.c.obj CMakeFiles/STM32Progect.dir/System/src/core_cm3.c.obj CMakeFiles/STM32Progect.dir/System/src/stm32f10x_it.c.obj CMakeFiles/STM32Progect.dir/System/src/system_stm32f10x.c.obj CMakeFiles/STM32Progect.dir/Utils/Delay.c.obj CMakeFiles/STM32Progect.dir/User/common/net.c.obj CMakeFiles/STM32Progect.dir/User/common/iot_protocol.c.obj
+build STM32Progect.exe: C_EXECUTABLE_LINKER__STM32Progect_Debug CMakeFiles/STM32Progect.dir/User/API/LED.c.obj CMakeFiles/STM32Progect.dir/User/API/WIFI.c.obj CMakeFiles/STM32Progect.dir/User/Delay.c.obj CMakeFiles/STM32Progect.dir/User/main.c.obj CMakeFiles/STM32Progect.dir/User/stm32f10x_it.c.obj CMakeFiles/STM32Progect.dir/System/src/core_cm3.c.obj CMakeFiles/STM32Progect.dir/System/src/stm32f10x_it.c.obj CMakeFiles/STM32Progect.dir/System/src/system_stm32f10x.c.obj CMakeFiles/STM32Progect.dir/Utils/Delay.c.obj CMakeFiles/STM32Progect.dir/User/common/iot_net.c.obj
   CONFIG = Debug
   FLAGS = -g
   LINK_LIBRARIES = -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32

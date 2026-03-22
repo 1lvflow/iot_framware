@@ -32,13 +32,11 @@
 .\objects\main.o: ..\Libraries\inc\misc.h
 .\objects\main.o: C:\Program Files\Keil5\ARM\ARMCC\Bin\..\include\stdio.h
 .\objects\main.o: C:\Program Files\Keil5\ARM\ARMCC\Bin\..\include\string.h
-.\objects\main.o: ..\User\API\led.h
 .\objects\main.o: ..\User\delay.h
 .\objects\main.o: ..\User\API\USART.h
 .\objects\main.o: ..\User\API\WIFI.h
 .\objects\main.o: ..\User\API\USART.h
-.\objects\main.o: ..\User\API\motor.h
-.\objects\main.o: C:\Program Files\Keil5\ARM\ARMCC\Bin\..\include\stdbool.h
-.\objects\main.o: C:\Program Files\Keil5\ARM\ARMCC\Bin\..\include\stdlib.h
-.\objects\main.o: ..\User\API\iot_msg.h
-.\objects\main.o: ..\User\systemc.h
+.\objects\main.o: ..\User\API\LED.h
+.\objects\main.o: ..\User\common/iot_msg.h
+.\objects\main.o: ..\User\common/systemc.h
+.\objects\main.o: ..\User\common/iot_net.h

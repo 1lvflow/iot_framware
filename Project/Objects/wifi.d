@@ -1,5 +1,6 @@
 .\objects\wifi.o: ..\User\API\WIFI.c
-.\objects\wifi.o: ..\User\API\wifi.h
+.\objects\wifi.o: C:\Program Files\Keil5\ARM\ARMCC\Bin\..\include\stdbool.h
+.\objects\wifi.o: ..\User\delay.h
 .\objects\wifi.o: ..\User\sys.h
 .\objects\wifi.o: ..\System\inc\stm32f10x.h
 .\objects\wifi.o: ..\System\inc\core_cm3.h
@@ -32,7 +33,9 @@
 .\objects\wifi.o: ..\Libraries\inc\misc.h
 .\objects\wifi.o: C:\Program Files\Keil5\ARM\ARMCC\Bin\..\include\stdio.h
 .\objects\wifi.o: C:\Program Files\Keil5\ARM\ARMCC\Bin\..\include\string.h
+.\objects\wifi.o: ..\User\API\wifi.h
 .\objects\wifi.o: ..\User\API\USART.h
 .\objects\wifi.o: ..\User\API\WIFI.h
-.\objects\wifi.o: ..\User\Delay.h
 .\objects\wifi.o: ..\User\API\LED.h
+.\objects\wifi.o: ..\User\common/iot_net.h
+.\objects\wifi.o: ..\User\common/systemc.h

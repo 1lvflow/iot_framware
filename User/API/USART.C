@@ -62,10 +62,9 @@ void USART1_Config(u32 bound) {
 
 //Debug
 void USART2_Config(u32 bound) {
-    /* GPIO�˿����� */
+    /* GPIO*/
     GPIO_InitTypeDef GPIO_InitStructure;
     USART_InitTypeDef USART_InitStructure;
-    NVIC_InitTypeDef NVIC_InitStructure;
 
     RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOA, ENABLE);
     RCC_APB1PeriphClockCmd(RCC_APB1Periph_USART2, ENABLE); /* ʹ��USART2��GPIOAʱ�� */
@@ -140,7 +139,7 @@ int fputc(int ch, FILE* f) {
 }
 
 /* USART1�ַ������ͺ���*/
-void USART1_SEND(u8* data, u16 length) {
+void                USART1_SEND(u8* data, u16 length) {
     u16 i;
     for (i = 0; i < length; i++) {
         USART_SendData(USART1, data[i]);

@@ -338,7 +338,7 @@
               <MiscControls></MiscControls>
               <Define>USE_STDPERIPH_DRIVER,STM32F10X_MD</Define>
               <Undefine></Undefine>
-              <IncludePath>..\Libraries\inc;.\inc;..\System\inc;..\User\API;..\User</IncludePath>
+              <IncludePath>..\Libraries\inc;.\inc;..\System\inc;..\User\API;..\User;..\User\common</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -557,10 +557,30 @@
               <FileType>1</FileType>
               <FilePath>..\User\API\WIFI.c</FilePath>
             </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>common</GroupName>
+          <Files>
             <File>
-              <FileName>motor.c</FileName>
+              <FileName>iot_msg.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\User\common\iot_msg.h</FilePath>
+            </File>
+            <File>
+              <FileName>iot_net.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\User\API\motor.c</FilePath>
+              <FilePath>..\User\common\iot_net.c</FilePath>
+            </File>
+            <File>
+              <FileName>iot_net.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\User\common\iot_net.h</FilePath>
+            </File>
+            <File>
+              <FileName>systemc.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\User\common\systemc.h</FilePath>
             </File>
           </Files>
         </Group>

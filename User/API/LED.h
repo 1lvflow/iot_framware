@@ -11,15 +11,15 @@
 // RGB LED定义
 #define   LED_RED_RCC    RCC_APB2Periph_GPIOA
 #define   LED_RED_PORT   GPIOA
-#define   LED_RED_PIN    GPIO_Pin_15
+#define   LED_RED_PIN    GPIO_Pin_12
 
 #define   LED_BLUE_RCC   RCC_APB2Periph_GPIOB
 #define   LED_BLUE_PORT  GPIOB
 #define   LED_BLUE_PIN   GPIO_Pin_3
 
-#define   LED_GREEN_RCC  RCC_APB2Periph_GPIOB
-#define   LED_GREEN_PORT GPIOB
-#define   LED_GREEN_PIN  GPIO_Pin_4
+#define   LED_GREEN_RCC  RCC_APB2Periph_GPIOA
+#define   LED_GREEN_PORT GPIOA
+#define   LED_GREEN_PIN  GPIO_Pin_15
 
 
 void LED_MQTT_Init(void);

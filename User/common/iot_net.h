@@ -9,10 +9,12 @@
 // mqtt 配置
 #define WIFI_SSID "ASUS_2G"
 #define WIFI_PWD "12345678900abDEF"
-#define MQTT_HOST_PORT "192.168.50.155:1885"
+
+#define MQTT_HOST "192.168.50.155"
+#define MQTT_PORT 1885
 
 // 协议层抽象接口
-char* pubTopic = "update"; // 上报的topic
+static char* pubTopic = "update"; // 上报的topic
 static int mqtt_error_count = 0; // Allocate enough memory for prefix
 // 设备订阅的前缀
 #define SUBTOPIC "led_control_"
@@ -51,7 +53,7 @@ void iot_net_init(UINT8* receive_buffer, uint16_t receive_buffer_size);
  * @param mqttHost MQTT服务器 Host:Port
  * @return 0成功，其他失败
  */
-int iot_net_connect_mqtt(UINT8* ssid, UINT8* password, UINT8* subTopic, UINT8* mqttHost);
+int iot_net_connect_mqtt(UINT8* ssid, UINT8* password, UINT8* subTopic, UINT8* mqttHost,INT32 mqttPort);
 
 /**
  *需要外部实现

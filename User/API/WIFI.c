@@ -1,11 +1,10 @@
 #include <stdbool.h>
 
+#include "delay.h"
 #include "wifi.h"
 #include "common/iot_net.h"
 
 static char mqtt_prefix[50]; // mqtt wifi模组固定at 内容
-static char* subscraper_topic;
-
 
 static u8* receive_data;
 static u16 receive_data_cache_size; // 接受缓冲区大小
@@ -17,7 +16,6 @@ static iot_message_callback_t message_callback = NULL;
  * @param sub_topic
  */
 void WIFI_INIT(char* sub_topic) {
-    subscraper_topic = sub_topic;
     sprintf(mqtt_prefix, "+MQTTSUBRECV:%s,", sub_topic);
 }
 
@@ -60,6 +58,19 @@ uint8_t WIFI_CheckAck(char* src, char* dest, int timeout) {
     return 0; //超时
 }
 
+static UINT8 printCache[600];
+static UINT8 needPrint = 0;
+static UINT16 bufferSize = 0;
+
+void printWIfiData() {
+    if (needPrint == 1) {
+        printf(printCache);
+        printf("bufferSize=%d\r\n", bufferSize);
+
+        memset(printCache, 0, 600);
+        needPrint = 0;
+    }
+}
 
 /**
  * 处理mqtt 消息
@@ -67,25 +78,38 @@ uint8_t WIFI_CheckAck(char* src, char* dest, int timeout) {
  * @return
  */
 static bool manage_mqtt_base_msg() {
+    if (wifi.buff_length < 5) {
+        return false;
+    }
+
+    memcpy(printCache, wifi.BUFF, wifi.buff_length);
+    bufferSize = wifi.buff_length;
+    needPrint = 1;
+
     char* data_start = strstr((char*)wifi.BUFF, mqtt_prefix);
     if (data_start != NULL) {
         // Calculate base prefix length
         uint16_t base_len = strlen(mqtt_prefix);
+        char *first_dot, *second_dot;
+        // 查找第一个点
+        first_dot = strchr(data_start + base_len, ',');
+        if (first_dot != NULL) {
+            // 从第一个点的下一个位置开始查找第二个点
+            second_dot = strchr(first_dot + 1, ',');
 
-        // Find the second comma after base prefix (dynamic number ends here)
-        char* second_comma = strchr(data_start + base_len, ',');
-        if (second_comma != NULL) {
-            // Calculate total prefix length (including dynamic number)
-            uint16_t prefix_len = second_comma - (char*)data_start + 1;
-            rec_data_len = wifi.buff_length - (data_start - (char*)wifi.BUFF) - prefix_len;
+            if (second_dot != NULL) {
+                // Calculate total prefix length (including dynamic number)
+                uint16_t prefix_len = second_dot - (char*)data_start + 1;
+                rec_data_len = wifi.buff_length - (data_start - (char*)wifi.BUFF) - prefix_len;
 
-            // Print prefix length and data length
-            // printf("Prefix Length: %d, Data Length: %d\r\n", prefix_len, data_len);
+                // Print prefix length and data length
+                // printf("Prefix Length: %d, Data Length: %d\r\n", prefix_len, data_len);
 
-            if (rec_data_len > 0) {
-                // Extract data to a new byte array
-                memcpy(receive_data, data_start + prefix_len, rec_data_len);
-                return true;
+                if (rec_data_len > 0) {
+                    // Extract data to a new byte array
+                    memcpy(receive_data, data_start + prefix_len, rec_data_len);
+                    return true;
+                }
             }
         }
     }
@@ -115,7 +139,7 @@ void wifiCallback(u8* buff, u16 length) {
  *       password:WIFI密码
  * 返回值：
         1 代表指令成功
-		0 代表响应超时
+        0 代表响应超时
  *
  */
 void CONNECT_TO_TCP(u8* id, u8* password) {
@@ -157,7 +181,7 @@ void CONNECT_TO_UDP(u8* id, u8* password) {
 }
 
 
-void CONNECT_TO_MQTT(u8* id, u8* password, u8* subTopic, u8* mqttHost) {
+void CONNECT_TO_MQTT(u8* id, u8* password, u8* subTopic, u8* mqttHost, INT32 mqttPort) {
     u8 buf[50];
     printf("Starting MQTT connection setup...\n");
     while (!WIFI_CheckAck("AT+MQTTCLEAN\r\n", "OK", 1000)) {
@@ -193,7 +217,7 @@ void CONNECT_TO_MQTT(u8* id, u8* password, u8* subTopic, u8* mqttHost) {
     // while(!WIFI_CheckAck("AT+MQTTLONGCLIENTID=WF-TEST2\r\n","OK",1000))
     // 	printf("Setting MQTT client ID...\n");
     // printf("MQTT client ID set\n");
-    sprintf((char*)buf, "AT+MQTTCONN=%s,0\r\n", mqttHost);
+    sprintf((char*)buf, "AT+MQTTCONN=%s,%d,0\r\n", mqttHost, mqttPort);
     while (!WIFI_CheckAck(buf, "MQTTCONNECTED:", 2000)) {
         printf("Connecting to MQTT server...\n");
     }
@@ -237,7 +261,7 @@ int iot_net_send(UINT8* topic, UINT8* data, uint16_t length) {
         printf("publish topic err\n");
         mqtt_error_count++;
         if (mqtt_error_count >= 3) {
-            iot_net_connect_mqtt(WIFI_SSID, WIFI_PWD, SUB_DEVICE_TOPIC,MQTT_HOST_PORT);
+            iot_net_connect_mqtt(WIFI_SSID, WIFI_PWD, SUB_DEVICE_TOPIC, MQTT_HOST,MQTT_PORT);
             LED_MQTT_Control(1);
             mqtt_error_count = 0;
         }
@@ -272,8 +296,8 @@ void iot_net_register_callback(iot_message_callback_t callback) {
  * @param broker_port MQTT服务器端口
  * @return 0成功，其他失败
  */
-int iot_net_connect_mqtt(UINT8* ssid, UINT8* password, UINT8* subTopic, UINT8* mqttHost) {
+int iot_net_connect_mqtt(UINT8* ssid, UINT8* password, UINT8* subTopic, UINT8* mqttHost, INT32 mqttPort) {
     // 调用具体的WIFI模块实现
-    CONNECT_TO_MQTT(ssid, password, subTopic, mqttHost);
+    CONNECT_TO_MQTT(ssid, password, subTopic, mqttHost, mqttPort);
     return 0;
 }
