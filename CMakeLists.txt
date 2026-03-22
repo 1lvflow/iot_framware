@@ -7,7 +7,7 @@ set(CMAKE_C_STANDARD 11)
 include_directories(System/inc Libraries/inc Libraries/src User/API User Utils Hardware)
 
 
-# ʹ��file(GLOB)��ȡ����.c�ļ�
+#  全局文件 GLOB
 file(GLOB USER_SOURCES "User/*.c" "User/API/*.c")
 file(GLOB SYSTEM_SOURCES "System/src/*.c")
 file(GLOB UTILS_SOURCES "Utils/*.c")
