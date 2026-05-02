@@ -34,7 +34,6 @@ Section Cross References
     main.o(i.main) refers to wifi.o(i.iot_net_connect_mqtt) for iot_net_connect_mqtt
     main.o(i.main) refers to led.o(i.LED_MQTT_Control) for LED_MQTT_Control
     main.o(i.main) refers to main.o(i.updateStatus) for updateStatus
-    main.o(i.main) refers to wifi.o(i.printWIfiData) for printWIfiData
     main.o(i.main) refers to delay.o(i.delay_ms) for delay_ms
     main.o(i.main) refers to main.o(.bss) for send_data
     main.o(i.main) refers to main.o(i.commandDownWork) for commandDownWork
@@ -932,8 +931,9 @@ Removing Unused input sections from the image.
     Removing wifi.o(i.CONNECT_TO_TCP), (436 bytes).
     Removing wifi.o(i.CONNECT_TO_UDP), (360 bytes).
     Removing wifi.o(i.WIFI_INIT), (40 bytes).
+    Removing wifi.o(i.printWIfiData), (72 bytes).
 
-463 unused section(s) (total 19474 bytes) removed from the image.
+464 unused section(s) (total 19546 bytes) removed from the image.
 
 ==============================================================================
 
@@ -945,33 +945,33 @@ Image Symbol Table
 
     ../clib/microlib/division.c              0x00000000   Number         0  uidiv.o ABSOLUTE
     ../clib/microlib/division.c              0x00000000   Number         0  uldiv.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11a.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10b.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8b.o ABSOLUTE
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry2.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8a.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry5.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9b.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9a.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10a.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7a.o ABSOLUTE
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry2.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry5.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8a.o ABSOLUTE
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11b.o ABSOLUTE
     ../clib/microlib/longlong.c              0x00000000   Number         0  llushr.o ABSOLUTE
     ../clib/microlib/longlong.c              0x00000000   Number         0  llshl.o ABSOLUTE
     ../clib/microlib/longlong.c              0x00000000   Number         0  llsshr.o ABSOLUTE
-    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf7.o ABSOLUTE
-    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf8.o ABSOLUTE
-    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printfa.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf6.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf2.o ABSOLUTE
     ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf3.o ABSOLUTE
     ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf4.o ABSOLUTE
     ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf5.o ABSOLUTE
-    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf6.o ABSOLUTE
-    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printfb.o ABSOLUTE
     ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf0.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printfb.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printfa.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf8.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf7.o ABSOLUTE
     ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf1.o ABSOLUTE
-    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf2.o ABSOLUTE
     ../clib/microlib/printf/stubs.s          0x00000000   Number         0  stubs.o ABSOLUTE
     ../clib/microlib/stdio/streams.c         0x00000000   Number         0  stdout.o ABSOLUTE
     ../clib/microlib/string/memcpy.c         0x00000000   Number         0  memcpya.o ABSOLUTE
@@ -1043,8 +1043,8 @@ Image Symbol Table
     .text                                    0x080001e8   Section        0  strlen.o(.text)
     .text                                    0x080001f6   Section        0  uidiv.o(.text)
     .text                                    0x08000222   Section        0  uldiv.o(.text)
-    .text                                    0x08000284   Section        0  dadd.o(.text)
     .text                                    0x08000284   Section        0  iusefp.o(.text)
+    .text                                    0x08000284   Section        0  dadd.o(.text)
     .text                                    0x080003d2   Section        0  dmul.o(.text)
     .text                                    0x080004b6   Section        0  ddiv.o(.text)
     .text                                    0x08000594   Section        0  dfixul.o(.text)
@@ -1127,15 +1127,14 @@ Image Symbol Table
     i.iot_net_send                           0x08001ff4   Section        0  wifi.o(i.iot_net_send)
     i.iot_protocol_send_data                 0x080020a0   Section        0  iot_net.o(i.iot_protocol_send_data)
     i.main                                   0x08002128   Section        0  main.o(i.main)
-    i.manageLedControl                       0x08002248   Section        0  main.o(i.manageLedControl)
-    manageLedControl                         0x08002249   Thumb Code    34  main.o(i.manageLedControl)
-    i.manage_mqtt_base_msg                   0x08002274   Section        0  wifi.o(i.manage_mqtt_base_msg)
-    manage_mqtt_base_msg                     0x08002275   Thumb Code   156  wifi.o(i.manage_mqtt_base_msg)
-    i.printWIfiData                          0x0800232c   Section        0  wifi.o(i.printWIfiData)
-    i.updateStatus                           0x08002374   Section        0  main.o(i.updateStatus)
-    updateStatus                             0x08002375   Thumb Code    24  main.o(i.updateStatus)
-    i.wifiCallback                           0x08002394   Section        0  wifi.o(i.wifiCallback)
-    .conststring                             0x08002404   Section        7  main.o(.conststring)
+    i.manageLedControl                       0x08002244   Section        0  main.o(i.manageLedControl)
+    manageLedControl                         0x08002245   Thumb Code    34  main.o(i.manageLedControl)
+    i.manage_mqtt_base_msg                   0x08002270   Section        0  wifi.o(i.manage_mqtt_base_msg)
+    manage_mqtt_base_msg                     0x08002271   Thumb Code   156  wifi.o(i.manage_mqtt_base_msg)
+    i.updateStatus                           0x08002328   Section        0  main.o(i.updateStatus)
+    updateStatus                             0x08002329   Thumb Code    24  main.o(i.updateStatus)
+    i.wifiCallback                           0x08002348   Section        0  wifi.o(i.wifiCallback)
+    .conststring                             0x080023b8   Section        7  main.o(.conststring)
     .data                                    0x20000000   Section       20  main.o(.data)
     pubTopic                                 0x20000004   Data           4  main.o(.data)
     mqtt_error_count                         0x20000008   Data           4  main.o(.data)
@@ -1395,11 +1394,10 @@ Image Symbol Table
     iot_net_register_callback                0x08001fe9   Thumb Code     6  wifi.o(i.iot_net_register_callback)
     iot_net_send                             0x08001ff5   Thumb Code    80  wifi.o(i.iot_net_send)
     iot_protocol_send_data                   0x080020a1   Thumb Code   116  iot_net.o(i.iot_protocol_send_data)
-    main                                     0x08002129   Thumb Code   156  main.o(i.main)
-    printWIfiData                            0x0800232d   Thumb Code    44  wifi.o(i.printWIfiData)
-    wifiCallback                             0x08002395   Thumb Code    74  wifi.o(i.wifiCallback)
-    Region$$Table$$Base                      0x0800240c   Number         0  anon$$obj.o(Region$$Table)
-    Region$$Table$$Limit                     0x0800242c   Number         0  anon$$obj.o(Region$$Table)
+    main                                     0x08002129   Thumb Code   152  main.o(i.main)
+    wifiCallback                             0x08002349   Thumb Code    74  wifi.o(i.wifiCallback)
+    Region$$Table$$Base                      0x080023c0   Number         0  anon$$obj.o(Region$$Table)
+    Region$$Table$$Limit                     0x080023e0   Number         0  anon$$obj.o(Region$$Table)
     CONNECT_FLEG                             0x20000000   Data           1  main.o(.data)
     ledControl                               0x2000000c   Data           3  main.o(.data)
     __stdout                                 0x20000050   Data           4  stdout.o(.data)
@@ -1414,9 +1412,9 @@ Memory Map of the image
 
   Image Entry point : 0x08000131
 
-  Load Region LR_IROM1 (Base: 0x08000000, Size: 0x00002480, Max: 0x00010000, ABSOLUTE)
+  Load Region LR_IROM1 (Base: 0x08000000, Size: 0x00002434, Max: 0x00010000, ABSOLUTE)
 
-    Execution Region ER_IROM1 (Exec base: 0x08000000, Load base: 0x08000000, Size: 0x0000242c, Max: 0x00010000, ABSOLUTE)
+    Execution Region ER_IROM1 (Exec base: 0x08000000, Load base: 0x08000000, Size: 0x000023e0, Max: 0x00010000, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
@@ -1524,32 +1522,31 @@ Memory Map of the image
     0x08001fe8   0x08001fe8   0x0000000c   Code   RO         3390    i.iot_net_register_callback  wifi.o
     0x08001ff4   0x08001ff4   0x000000ac   Code   RO         3391    i.iot_net_send      wifi.o
     0x080020a0   0x080020a0   0x00000088   Code   RO         3493    i.iot_protocol_send_data  iot_net.o
-    0x08002128   0x08002128   0x00000120   Code   RO          205    i.main              main.o
-    0x08002248   0x08002248   0x0000002c   Code   RO          206    i.manageLedControl  main.o
-    0x08002274   0x08002274   0x000000b8   Code   RO         3392    i.manage_mqtt_base_msg  wifi.o
-    0x0800232c   0x0800232c   0x00000048   Code   RO         3393    i.printWIfiData     wifi.o
-    0x08002374   0x08002374   0x00000020   Code   RO          207    i.updateStatus      main.o
-    0x08002394   0x08002394   0x00000070   Code   RO         3394    i.wifiCallback      wifi.o
-    0x08002404   0x08002404   0x00000007   Data   RO          209    .conststring        main.o
-    0x0800240b   0x0800240b   0x00000001   PAD
-    0x0800240c   0x0800240c   0x00000020   Data   RO         3838    Region$$Table       anon$$obj.o
+    0x08002128   0x08002128   0x0000011c   Code   RO          205    i.main              main.o
+    0x08002244   0x08002244   0x0000002c   Code   RO          206    i.manageLedControl  main.o
+    0x08002270   0x08002270   0x000000b8   Code   RO         3392    i.manage_mqtt_base_msg  wifi.o
+    0x08002328   0x08002328   0x00000020   Code   RO          207    i.updateStatus      main.o
+    0x08002348   0x08002348   0x00000070   Code   RO         3394    i.wifiCallback      wifi.o
+    0x080023b8   0x080023b8   0x00000007   Data   RO          209    .conststring        main.o
+    0x080023bf   0x080023bf   0x00000001   PAD
+    0x080023c0   0x080023c0   0x00000020   Data   RO         3838    Region$$Table       anon$$obj.o
 
 
-    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x0800242c, Size: 0x00001058, Max: 0x00005000, ABSOLUTE)
+    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x080023e0, Size: 0x00001058, Max: 0x00005000, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
-    0x20000000   0x0800242c   0x00000014   Data   RW          210    .data               main.o
-    0x20000014   0x08002440   0x00000014   Data   RW         1891    .data               stm32f10x_rcc.o
-    0x20000028   0x08002454   0x00000020   Data   RW         3397    .data               wifi.o
-    0x20000048   0x08002474   0x00000008   Data   RW         3496    .data               iot_net.o
-    0x20000050   0x0800247c   0x00000004   Data   RW         3812    .data               mc_w.l(stdout.o)
-    0x20000054   0x08002480   0x00000004   PAD
+    0x20000000   0x080023e0   0x00000014   Data   RW          210    .data               main.o
+    0x20000014   0x080023f4   0x00000014   Data   RW         1891    .data               stm32f10x_rcc.o
+    0x20000028   0x08002408   0x00000020   Data   RW         3397    .data               wifi.o
+    0x20000048   0x08002428   0x00000008   Data   RW         3496    .data               iot_net.o
+    0x20000050   0x08002430   0x00000004   Data   RW         3812    .data               mc_w.l(stdout.o)
+    0x20000054   0x08002434   0x00000004   PAD
     0x20000058        -       0x00000268   Zero   RW          208    .bss                main.o
     0x200002c0        -       0x0000025c   Zero   RW         3323    .bss                usart.o
     0x2000051c        -       0x000004e2   Zero   RW         3395    .bss                wifi.o
     0x200009fe        -       0x00000258   Zero   RW         3494    .bss                iot_net.o
-    0x20000c56   0x08002480   0x00000002   PAD
+    0x20000c56   0x08002434   0x00000002   PAD
     0x20000c58        -       0x00000400   Zero   RW          197    STACK               startup_stm32f10x_hd.o
 
 
@@ -1564,7 +1561,7 @@ Image component sizes
        178          0          0          0          0       1158   delay.o
        136         20          0          8        600       4185   iot_net.o
        344         40          0          0          0       3573   led.o
-       424        156          7         20        616       5459   main.o
+       420        156          7         20        616       5455   main.o
        132         22          0          0          0       1583   misc.o
         36          8        304          0       1024        796   startup_stm32f10x_hd.o
        430          6          0          0          0       3870   stm32f10x_gpio.o
@@ -1573,10 +1570,10 @@ Image component sizes
        472          6          0          0          0       6719   stm32f10x_usart.o
        328         28          0          0          0       1997   system_stm32f10x.o
        612         44          0          0        604       5752   usart.o
-      1660        812          0         32       1250       9252   wifi.o
+      1588        784          0         32       1250       8800   wifi.o
 
     ----------------------------------------------------------------------
-      5072       1174        344         80       4096     285232   Object Totals
+      4996       1146        344         80       4096     284776   Object Totals
          0          0         32          0          0          0   (incl. Generated)
         18          0          1          0          2          0   (incl. Padding)
 
@@ -1635,15 +1632,15 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
 
-      8916       1286        344         84       4100     283372   Grand Totals
-      8916       1286        344         84       4100     283372   ELF Image Totals
-      8916       1286        344         84          0          0   ROM Totals
+      8840       1258        344         84       4100     282968   Grand Totals
+      8840       1258        344         84       4100     282968   ELF Image Totals
+      8840       1258        344         84          0          0   ROM Totals
 
 ==============================================================================
 
-    Total RO  Size (Code + RO Data)                 9260 (   9.04kB)
+    Total RO  Size (Code + RO Data)                 9184 (   8.97kB)
     Total RW  Size (RW Data + ZI Data)              4184 (   4.09kB)
-    Total ROM Size (Code + RO Data + RW Data)       9344 (   9.13kB)
+    Total ROM Size (Code + RO Data + RW Data)       9268 (   9.05kB)
 
 ==============================================================================
 

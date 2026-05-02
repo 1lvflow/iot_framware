@@ -66,7 +66,6 @@ void printWIfiData() {
     if (needPrint == 1) {
         printf(printCache);
         printf("bufferSize=%d\r\n", bufferSize);
-
         memset(printCache, 0, 600);
         needPrint = 0;
     }
@@ -181,7 +180,7 @@ void CONNECT_TO_UDP(u8* id, u8* password) {
 }
 
 
-void CONNECT_TO_MQTT(u8* id, u8* password, u8* subTopic, u8* mqttHost, INT32 mqttPort) {
+void CONNECT_TO_MQTT(u8* wifiName, u8* password, u8* subTopic, u8* mqttHost, INT32 mqttPort) {
     u8 buf[50];
     printf("Starting MQTT connection setup...\n");
     while (!WIFI_CheckAck("AT+MQTTCLEAN\r\n", "OK", 1000)) {
@@ -207,7 +206,7 @@ void CONNECT_TO_MQTT(u8* id, u8* password, u8* subTopic, u8* mqttHost, INT32 mqt
 
     printf("STA mode set\n");
 
-    sprintf((char*)buf, "AT+CWJAP=%s,%s\r\n", id, password);
+    sprintf((char*)buf, "AT+CWJAP=%s,%s\r\n", wifiName, password);
     while (!WIFI_CheckAck((char*)buf, "+CWJAP:1,", 5000)) {
         printf("Connecting to WiFi...\n");
     }

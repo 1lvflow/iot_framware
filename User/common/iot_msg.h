@@ -13,17 +13,12 @@ struct NetPacket {
     UINT8* payload; // 指令数据
 };
 
-struct ClientCmdPre {
-    UINT64 deviceId; // 设备id
-    UINT64 command; // 指令类型
-};
-
 // 小灯控制
 #pragma pack (1)
 struct Light{
     UINT8 red; // 红色灯
-    UINT8 blue; // 黄色灯
     UINT8 green; // 绿色灯
+    UINT8 blue; // 黄色灯
 };
 #pragma pack()
 

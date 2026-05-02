@@ -84,8 +84,8 @@ int main() {
             needUpdateStatus = FALSE;
         }
 
-        printWIfiData();
-        delay_ms(2);
+        // printWIfiData();
+        delay_ms(1);
         printCount++;
     }
 }

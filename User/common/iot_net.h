@@ -6,28 +6,33 @@
 #include "systemc.h"
 
 
-// mqtt 配置
+// wifi 配置
 #define WIFI_SSID "ASUS_2G"
 #define WIFI_PWD "12345678900abDEF"
 
+// mqtt 配置
 #define MQTT_HOST "192.168.50.155"
-#define MQTT_PORT 1885
+#define MQTT_PORT 1883
+
+#define MQTT_USERNAME "client_4"
+#define MQTT_PASSWORD "uAdaS4bR6W"
 
 // 协议层抽象接口
-static char* pubTopic = "update"; // 上报的topic
 static int mqtt_error_count = 0; // Allocate enough memory for prefix
 // 设备订阅的前缀
-#define SUBTOPIC "led_control_"
+#define SUB_TOPIC_PRE "serverMsg/4/"
 // 设备id
 #define DEVICE_ID 1000000015
-
+// 设备上行topic的前缀
+#define PUB_TOPIC_PRE "clientMsg/4/"
 
 // 使用字符串化拼接
 #define STRINGIFY(x) #x
 #define EXPAND_STRINGIFY(x) STRINGIFY(x)
-// 定义的需要接受的topic
-#define SUB_DEVICE_TOPIC SUBTOPIC EXPAND_STRINGIFY(DEVICE_ID)
 
+// 定义的需要接受，发送的完整topic
+#define SUB_DEVICE_TOPIC SUB_TOPIC_PRE EXPAND_STRINGIFY(DEVICE_ID)
+#define PUB_DEVICE_TOPIC PUB_TOPIC_PRE EXPAND_STRINGIFY(DEVICE_ID)
 /**
  * 发送缓冲区域
  */
@@ -88,7 +93,7 @@ void iot_net_register_callback(iot_message_callback_t callback);
  * @param payload
  * @param length
  */
-void iot_protocol_send_data(UINT64 deviceId, UINT64 cmmmand, UINT8* payload, UINT16 length);
+void iot_protocol_send_data(UINT64 cmmmand, UINT8* payload, UINT16 length);
 
 
 #endif // iot_net_H
