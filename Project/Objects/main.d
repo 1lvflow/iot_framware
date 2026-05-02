@@ -36,7 +36,7 @@
 .\objects\main.o: ..\User\API\USART.h
 .\objects\main.o: ..\User\API\WIFI.h
 .\objects\main.o: ..\User\API\USART.h
-.\objects\main.o: ..\User\API\LED.h
 .\objects\main.o: ..\User\common/iot_msg.h
 .\objects\main.o: ..\User\common/systemc.h
+.\objects\main.o: ..\User\API/LED.h
 .\objects\main.o: ..\User\common/iot_net.h

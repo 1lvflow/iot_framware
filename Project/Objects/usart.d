@@ -34,4 +34,3 @@
 .\objects\usart.o: C:\Program Files\Keil5\ARM\ARMCC\Bin\..\include\string.h
 .\objects\usart.o: ..\User\API\WIFI.h
 .\objects\usart.o: ..\User\API\USART.h
-.\objects\usart.o: ..\User\API\LED.h

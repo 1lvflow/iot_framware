@@ -3,9 +3,9 @@
 <title>Static Call Graph - [.\Objects\project.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image .\Objects\project.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060750: Last Updated: Sun Mar 22 16:11:00 2026
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060750: Last Updated: Sat May 02 21:21:52 2026
 <BR><P>
-<H3>Maximum Stack Usage =        256 bytes + Unknown(Cycles, Untraceable Function Pointers)</H3><H3>
+<H3>Maximum Stack Usage =        272 bytes + Unknown(Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
 main &rArr; updateStatus &rArr; iot_protocol_send_data &rArr; iot_net_send &rArr; iot_net_connect_mqtt &rArr; CONNECT_TO_MQTT &rArr; WIFI_CheckAck &rArr; WIFI_SEND &rArr; USART1_SEND
 <P>
@@ -461,8 +461,8 @@ Global Symbols
 <P><STRONG><a name="[4]"></a>BusFault_Handler</STRONG> (Thumb, 4 bytes, Stack size 0 bytes, stm32f10x_it.o(i.BusFault_Handler))
 <BR>[Address Reference Count : 1]<UL><LI> startup_stm32f10x_hd.o(RESET)
 </UL>
-<P><STRONG><a name="[5e]"></a>CONNECT_TO_MQTT</STRONG> (Thumb, 284 bytes, Stack size 80 bytes, wifi.o(i.CONNECT_TO_MQTT))
-<BR><BR>[Stack]<UL><LI>Max Depth = 128<LI>Call Chain = CONNECT_TO_MQTT &rArr; WIFI_CheckAck &rArr; WIFI_SEND &rArr; USART1_SEND
+<P><STRONG><a name="[5e]"></a>CONNECT_TO_MQTT</STRONG> (Thumb, 356 bytes, Stack size 88 bytes, wifi.o(i.CONNECT_TO_MQTT))
+<BR><BR>[Stack]<UL><LI>Max Depth = 136<LI>Call Chain = CONNECT_TO_MQTT &rArr; WIFI_CheckAck &rArr; WIFI_SEND &rArr; USART1_SEND
 </UL>
 <BR>[Calls]<UL><LI><a href="#[61]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2sprintf
 <LI><a href="#[5f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
@@ -838,8 +838,8 @@ Global Symbols
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> printfa.o(i.__0printf)
 </UL>
-<P><STRONG><a name="[8f]"></a>iot_net_connect_mqtt</STRONG> (Thumb, 38 bytes, Stack size 32 bytes, wifi.o(i.iot_net_connect_mqtt))
-<BR><BR>[Stack]<UL><LI>Max Depth = 160<LI>Call Chain = iot_net_connect_mqtt &rArr; CONNECT_TO_MQTT &rArr; WIFI_CheckAck &rArr; WIFI_SEND &rArr; USART1_SEND
+<P><STRONG><a name="[8f]"></a>iot_net_connect_mqtt</STRONG> (Thumb, 42 bytes, Stack size 48 bytes, wifi.o(i.iot_net_connect_mqtt))
+<BR><BR>[Stack]<UL><LI>Max Depth = 184<LI>Call Chain = iot_net_connect_mqtt &rArr; CONNECT_TO_MQTT &rArr; WIFI_CheckAck &rArr; WIFI_SEND &rArr; USART1_SEND
 </UL>
 <BR>[Calls]<UL><LI><a href="#[5e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;CONNECT_TO_MQTT
 </UL>
@@ -855,8 +855,8 @@ Global Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[46]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[90]"></a>iot_net_send</STRONG> (Thumb, 80 bytes, Stack size 24 bytes, wifi.o(i.iot_net_send))
-<BR><BR>[Stack]<UL><LI>Max Depth = 184<LI>Call Chain = iot_net_send &rArr; iot_net_connect_mqtt &rArr; CONNECT_TO_MQTT &rArr; WIFI_CheckAck &rArr; WIFI_SEND &rArr; USART1_SEND
+<P><STRONG><a name="[90]"></a>iot_net_send</STRONG> (Thumb, 88 bytes, Stack size 32 bytes, wifi.o(i.iot_net_send))
+<BR><BR>[Stack]<UL><LI>Max Depth = 216<LI>Call Chain = iot_net_send &rArr; iot_net_connect_mqtt &rArr; CONNECT_TO_MQTT &rArr; WIFI_CheckAck &rArr; WIFI_SEND &rArr; USART1_SEND
 </UL>
 <BR>[Calls]<UL><LI><a href="#[8f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;iot_net_connect_mqtt
 <LI><a href="#[66]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LED_MQTT_Control
@@ -866,8 +866,8 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[91]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;iot_protocol_send_data
 </UL>
 
-<P><STRONG><a name="[91]"></a>iot_protocol_send_data</STRONG> (Thumb, 116 bytes, Stack size 48 bytes, iot_net.o(i.iot_protocol_send_data))
-<BR><BR>[Stack]<UL><LI>Max Depth = 232<LI>Call Chain = iot_protocol_send_data &rArr; iot_net_send &rArr; iot_net_connect_mqtt &rArr; CONNECT_TO_MQTT &rArr; WIFI_CheckAck &rArr; WIFI_SEND &rArr; USART1_SEND
+<P><STRONG><a name="[91]"></a>iot_protocol_send_data</STRONG> (Thumb, 94 bytes, Stack size 32 bytes, iot_net.o(i.iot_protocol_send_data))
+<BR><BR>[Stack]<UL><LI>Max Depth = 248<LI>Call Chain = iot_protocol_send_data &rArr; iot_net_send &rArr; iot_net_connect_mqtt &rArr; CONNECT_TO_MQTT &rArr; WIFI_CheckAck &rArr; WIFI_SEND &rArr; USART1_SEND
 </UL>
 <BR>[Calls]<UL><LI><a href="#[5f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 <LI><a href="#[4e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr
@@ -877,8 +877,8 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[96]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;updateStatus
 </UL>
 
-<P><STRONG><a name="[46]"></a>main</STRONG> (Thumb, 152 bytes, Stack size 8 bytes, main.o(i.main))
-<BR><BR>[Stack]<UL><LI>Max Depth = 256<LI>Call Chain = main &rArr; updateStatus &rArr; iot_protocol_send_data &rArr; iot_net_send &rArr; iot_net_connect_mqtt &rArr; CONNECT_TO_MQTT &rArr; WIFI_CheckAck &rArr; WIFI_SEND &rArr; USART1_SEND
+<P><STRONG><a name="[46]"></a>main</STRONG> (Thumb, 160 bytes, Stack size 16 bytes, main.o(i.main))
+<BR><BR>[Stack]<UL><LI>Max Depth = 272<LI>Call Chain = main &rArr; updateStatus &rArr; iot_protocol_send_data &rArr; iot_net_send &rArr; iot_net_connect_mqtt &rArr; CONNECT_TO_MQTT &rArr; WIFI_CheckAck &rArr; WIFI_SEND &rArr; USART1_SEND
 </UL>
 <BR>[Calls]<UL><LI><a href="#[95]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;iot_net_register_callback
 <LI><a href="#[94]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;iot_net_init
@@ -929,8 +929,8 @@ Local Symbols
 <BR>[Called By]<UL><LI><a href="#[4b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;commandDownWork
 </UL>
 
-<P><STRONG><a name="[96]"></a>updateStatus</STRONG> (Thumb, 24 bytes, Stack size 16 bytes, main.o(i.updateStatus))
-<BR><BR>[Stack]<UL><LI>Max Depth = 248<LI>Call Chain = updateStatus &rArr; iot_protocol_send_data &rArr; iot_net_send &rArr; iot_net_connect_mqtt &rArr; CONNECT_TO_MQTT &rArr; WIFI_CheckAck &rArr; WIFI_SEND &rArr; USART1_SEND
+<P><STRONG><a name="[96]"></a>updateStatus</STRONG> (Thumb, 16 bytes, Stack size 8 bytes, main.o(i.updateStatus))
+<BR><BR>[Stack]<UL><LI>Max Depth = 256<LI>Call Chain = updateStatus &rArr; iot_protocol_send_data &rArr; iot_net_send &rArr; iot_net_connect_mqtt &rArr; CONNECT_TO_MQTT &rArr; WIFI_CheckAck &rArr; WIFI_SEND &rArr; USART1_SEND
 </UL>
 <BR>[Calls]<UL><LI><a href="#[91]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;iot_protocol_send_data
 </UL>

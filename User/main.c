@@ -37,17 +37,18 @@ void commandDownWork(UINT8* receive_data, UINT16 data_length) {
     // Set payload to point to data starting from byte 8
     net_packet.payload = receive_data + 8;
     switch (net_packet.command) {
-    case 6: {
-        manageLedControl(net_packet.payload);
-    }
-    default:
-        break;
+        case 11: {
+            manageLedControl(net_packet.payload);
+            break;
+        }
+        default:
+            break;
     }
 }
 
 
 static void updateStatus(void) {
-    iot_protocol_send_data(DEVICE_ID, 6, (UINT8*)&ledControl, sizeof(ledControl));
+    iot_protocol_send_data( 11, (UINT8*)&ledControl, sizeof(ledControl));
 }
 
 static int printCount = 0;
@@ -67,7 +68,7 @@ int main() {
     iot_net_register_callback(&commandDownWork); // 暂时使用NULL，后续可以实现具体的回调
 
     // 连接MQTT服务器
-    iot_net_connect_mqtt(WIFI_SSID, WIFI_PWD, SUB_DEVICE_TOPIC,MQTT_HOST,MQTT_PORT);
+    iot_net_connect_mqtt(WIFI_SSID, WIFI_PWD, SUB_DEVICE_TOPIC,MQTT_HOST,MQTT_PORT,MQTT_USERNAME,MQTT_PASSWORD);
     // MQTT连接成功后，点亮LED
     LED_MQTT_Control(1);
 

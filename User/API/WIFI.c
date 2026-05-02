@@ -1,6 +1,7 @@
 #include <stdbool.h>
 
 #include "delay.h"
+#include "LED.h"
 #include "wifi.h"
 #include "common/iot_net.h"
 
@@ -180,7 +181,7 @@ void CONNECT_TO_UDP(u8* id, u8* password) {
 }
 
 
-void CONNECT_TO_MQTT(u8* wifiName, u8* password, u8* subTopic, u8* mqttHost, INT32 mqttPort) {
+void CONNECT_TO_MQTT(u8* wifiName, u8* password, u8* subTopic, u8* mqttHost, INT32 mqttPort,u8* mqttUserName,u8* mqttPassword) {
     u8 buf[50];
     printf("Starting MQTT connection setup...\n");
     while (!WIFI_CheckAck("AT+MQTTCLEAN\r\n", "OK", 1000)) {
@@ -216,6 +217,18 @@ void CONNECT_TO_MQTT(u8* wifiName, u8* password, u8* subTopic, u8* mqttHost, INT
     // while(!WIFI_CheckAck("AT+MQTTLONGCLIENTID=WF-TEST2\r\n","OK",1000))
     // 	printf("Setting MQTT client ID...\n");
     // printf("MQTT client ID set\n");
+
+    sprintf((char*)buf, "AT+MQTTLONGUSERNAME=%s\r\n", mqttUserName);
+    while (!WIFI_CheckAck(buf, "OK", 2000)) {
+        printf("MQTT name set ...\n");
+    }
+
+    sprintf((char*)buf, "AT+MQTTLONGPASSWORD=%s\r\n", mqttPassword);
+    while (!WIFI_CheckAck(buf, "OK", 2000)) {
+        printf("MQTT password set ...\n");
+    }
+
+
     sprintf((char*)buf, "AT+MQTTCONN=%s,%d,0\r\n", mqttHost, mqttPort);
     while (!WIFI_CheckAck(buf, "MQTTCONNECTED:", 2000)) {
         printf("Connecting to MQTT server...\n");
@@ -260,7 +273,7 @@ int iot_net_send(UINT8* topic, UINT8* data, uint16_t length) {
         printf("publish topic err\n");
         mqtt_error_count++;
         if (mqtt_error_count >= 3) {
-            iot_net_connect_mqtt(WIFI_SSID, WIFI_PWD, SUB_DEVICE_TOPIC, MQTT_HOST,MQTT_PORT);
+            iot_net_connect_mqtt(WIFI_SSID, WIFI_PWD, SUB_DEVICE_TOPIC, MQTT_HOST,MQTT_PORT,MQTT_USERNAME,MQTT_PASSWORD);
             LED_MQTT_Control(1);
             mqtt_error_count = 0;
         }
@@ -295,8 +308,8 @@ void iot_net_register_callback(iot_message_callback_t callback) {
  * @param broker_port MQTT服务器端口
  * @return 0成功，其他失败
  */
-int iot_net_connect_mqtt(UINT8* ssid, UINT8* password, UINT8* subTopic, UINT8* mqttHost, INT32 mqttPort) {
+int iot_net_connect_mqtt(UINT8* ssid, UINT8* password, UINT8* subTopic, UINT8* mqttHost, INT32 mqttPort,u8* mqttUserName,u8* mqttPassword) {
     // 调用具体的WIFI模块实现
-    CONNECT_TO_MQTT(ssid, password, subTopic, mqttHost, mqttPort);
+    CONNECT_TO_MQTT(ssid, password, subTopic, mqttHost, mqttPort,mqttUserName,mqttPassword);
     return 0;
 }

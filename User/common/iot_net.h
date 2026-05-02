@@ -17,12 +17,10 @@
 #define MQTT_USERNAME "client_4"
 #define MQTT_PASSWORD "uAdaS4bR6W"
 
-// 协议层抽象接口
-static int mqtt_error_count = 0; // Allocate enough memory for prefix
 // 设备订阅的前缀
 #define SUB_TOPIC_PRE "serverMsg/4/"
 // 设备id
-#define DEVICE_ID 1000000015
+#define DEVICE_ID 1000000023
 // 设备上行topic的前缀
 #define PUB_TOPIC_PRE "clientMsg/4/"
 
@@ -39,6 +37,8 @@ static int mqtt_error_count = 0; // Allocate enough memory for prefix
 #define SEND_DATA_LENGTH 600
 static UINT8 send_data[SEND_DATA_LENGTH];
 
+// 协议层抽象接口
+static int mqtt_error_count = 0; // Allocate enough memory for prefix
 
 // =================================================需要外部实现的接口start===========================================
 /**
@@ -58,7 +58,7 @@ void iot_net_init(UINT8* receive_buffer, uint16_t receive_buffer_size);
  * @param mqttHost MQTT服务器 Host:Port
  * @return 0成功，其他失败
  */
-int iot_net_connect_mqtt(UINT8* ssid, UINT8* password, UINT8* subTopic, UINT8* mqttHost,INT32 mqttPort);
+int iot_net_connect_mqtt(UINT8* ssid, UINT8* password, UINT8* subTopic, UINT8* mqttHost,INT32 mqttPort,UINT8* mqttUserName,UINT8* mqttPassword);
 
 /**
  *需要外部实现

@@ -19,7 +19,7 @@ void iot_protocol_send_data(UINT64 cmmmand, UINT8* payload, UINT16 length) {
     // 4. 追加\r\n
     send_data[offset++] = '\r';
     send_data[offset++] = '\n';
-    printf("send %d\n", offset);
+    printf("send topic=%s %d\n",PUB_DEVICE_TOPIC, offset);
     // 5. 发送数据
     iot_net_send((UINT8*)PUB_DEVICE_TOPIC, send_data, offset);
 }

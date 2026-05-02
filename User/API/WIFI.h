@@ -2,7 +2,6 @@
 #define _WIFI_H_
 #include "sys.h"
 #include "USART.h"
-#include "LED.h"
 extern struct WIFI wifi;
 void WIFI_Config(u8* id, u8* password);
 
@@ -12,5 +11,5 @@ void WIFI_SEND(char* data);
 void WIFI_SEND_DATA(u8* data, u16 length);
 uint8_t WIFI_CheckAck(char* src, char* dest, int timeout);
 
-void printWIfiData();
+void printWIfiData(void);
 #endif
